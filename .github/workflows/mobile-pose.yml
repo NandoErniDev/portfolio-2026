@@ -1,0 +1,31 @@
+name: Tune mobile hero
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/mobile-pose.yml
+
+permissions:
+  contents: write
+
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Adjust mobile pose
+        run: |
+          sed -i 's/{ at: 0.00, x: 0.930, y: 0.230, s: 0.30 }/{ at: 0.00, x: 0.780, y: 0.210, s: 0.28 }/' src/scene.js
+          sed -i 's/{ at: 0.13, x: 1.100, y: 0.200, s: 0.36 }/{ at: 0.13, x: 0.960, y: 0.190, s: 0.31 }/' src/scene.js
+          grep -n 'POSES_MOBILE' -A 4 src/scene.js
+          rm .github/workflows/mobile-pose.yml
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Tune mobile hero pose"
+          git push
