@@ -46,27 +46,24 @@ window.setTimeout(revealPage, 1800);
 const canvas = document.getElementById('gl');
 let scene = null;
 
-// Fetch the 3D module immediately, but build the scene from a fixed point after
-// the hero copy has painted. createScene() is the heaviest main-thread task on
-// the page; tying it to the module's network completion made the LCP depend on
-// the CDN and pushed it past four seconds on a cold load.
-const sceneModule = import('./scene.js').catch((error) => {
-  console.warn('Scene module failed:', error);
-  html.classList.add('no-webgl');
-  return null;
-});
-
+// Build the 3D after the hero copy has painted. Importing Three.js and
+// createScene() are both main-thread work; starting them at page load pushed
+// the hero reveal (and the LCP) out to three seconds on a cold load.
 window.setTimeout(() => {
-  sceneModule.then((module) => {
-    if (!module) return;
-    try {
-      scene = module.createScene(canvas);
-    } catch (error) {
-      console.warn('Scene failed:', error);
-    }
-    if (!scene) html.classList.add('no-webgl');
-  });
-}, 2000);
+  import('./scene.js')
+    .then(({ createScene }) => {
+      try {
+        scene = createScene(canvas);
+      } catch (error) {
+        console.warn('Scene failed:', error);
+      }
+      if (!scene) html.classList.add('no-webgl');
+    })
+    .catch((error) => {
+      console.warn('Scene module failed:', error);
+      html.classList.add('no-webgl');
+    });
+}, 1700);
 
 /* --------------------------------------------------------------------------
    Statement words
