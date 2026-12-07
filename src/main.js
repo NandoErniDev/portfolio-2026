@@ -45,23 +45,28 @@ window.setTimeout(revealPage, 1800);
    -------------------------------------------------------------------------- */
 const canvas = document.getElementById('gl');
 let scene = null;
-import('./scene.js')
-  .then(({ createScene }) => {
-    // Let the hero copy paint first: building the environment map and geometry
-    // is the heaviest main-thread task on the page and was delaying the LCP.
-    window.setTimeout(() => {
-      try {
-        scene = createScene(canvas);
-      } catch (error) {
-        console.warn('Scene failed:', error);
-      }
-      if (!scene) html.classList.add('no-webgl');
-    }, 1100);
-  })
-  .catch((error) => {
-    console.warn('Scene module failed:', error);
-    html.classList.add('no-webgl');
+
+// Fetch the 3D module immediately, but build the scene from a fixed point after
+// the hero copy has painted. createScene() is the heaviest main-thread task on
+// the page; tying it to the module's network completion made the LCP depend on
+// the CDN and pushed it past four seconds on a cold load.
+const sceneModule = import('./scene.js').catch((error) => {
+  console.warn('Scene module failed:', error);
+  html.classList.add('no-webgl');
+  return null;
+});
+
+window.setTimeout(() => {
+  sceneModule.then((module) => {
+    if (!module) return;
+    try {
+      scene = module.createScene(canvas);
+    } catch (error) {
+      console.warn('Scene failed:', error);
+    }
+    if (!scene) html.classList.add('no-webgl');
   });
+}, 2000);
 
 /* --------------------------------------------------------------------------
    Statement words
