@@ -1,5 +1,3 @@
-import { createScene } from './scene.js';
-
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -47,12 +45,19 @@ window.setTimeout(revealPage, 1800);
    -------------------------------------------------------------------------- */
 const canvas = document.getElementById('gl');
 let scene = null;
-try {
-  scene = createScene(canvas);
-} catch (error) {
-  console.warn('Scene failed:', error);
-}
-if (!scene) html.classList.add('no-webgl');
+import('./scene.js')
+  .then(({ createScene }) => {
+    try {
+      scene = createScene(canvas);
+    } catch (error) {
+      console.warn('Scene failed:', error);
+    }
+    if (!scene) html.classList.add('no-webgl');
+  })
+  .catch((error) => {
+    console.warn('Scene module failed:', error);
+    html.classList.add('no-webgl');
+  });
 
 /* --------------------------------------------------------------------------
    Statement words
@@ -186,14 +191,39 @@ if ('IntersectionObserver' in window) {
    -------------------------------------------------------------------------- */
 const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
+const pageMain = document.getElementById('main');
+const pageFooter = document.querySelector('.footer');
+let menuReturnFocus = null;
 
-function setMenu(open) {
+if (mobileMenu) mobileMenu.inert = true;
+
+function setMenu(open, restoreFocus = false) {
+  const isOpen = document.body.classList.contains('menu-open');
+  if (open === isOpen) return;
+
+  if (open) menuReturnFocus = document.activeElement;
   document.body.classList.toggle('menu-open', open);
   if (menuButton) {
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
   }
-  if (mobileMenu) mobileMenu.setAttribute('aria-hidden', String(!open));
+  if (mobileMenu) {
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    mobileMenu.inert = !open;
+  }
+  if (pageMain) pageMain.inert = open;
+  if (pageFooter) pageFooter.inert = open;
+
+  if (open) {
+    window.setTimeout(() => {
+      if (!document.body.classList.contains('menu-open')) return;
+      const first = mobileMenu?.querySelector('a[href]');
+      if (first) first.focus({ preventScroll: true });
+    }, 160);
+  } else if (restoreFocus) {
+    const target = menuReturnFocus instanceof HTMLElement ? menuReturnFocus : menuButton;
+    if (target) target.focus();
+  }
 }
 
 menuButton?.addEventListener('click', () => {
@@ -203,7 +233,26 @@ mobileMenu?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenu(false));
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') setMenu(false);
+  if (!document.body.classList.contains('menu-open')) return;
+
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    setMenu(false, true);
+    return;
+  }
+
+  if (event.key !== 'Tab' || !mobileMenu) return;
+  const focusables = Array.from(mobileMenu.querySelectorAll('a[href]'));
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 });
 window.matchMedia('(min-width: 1025px)').addEventListener('change', (event) => {
   if (event.matches) setMenu(false);

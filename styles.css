@@ -3,6 +3,21 @@
    Design system, layout and motion
    ========================================================================== */
 
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/inter-tight-latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* --------------------------------------------------------------------------
    Tokens
    -------------------------------------------------------------------------- */
@@ -239,6 +254,8 @@ html.has-cursor button { cursor: none; }
   transition: opacity 0.9s var(--ease), visibility 0.9s;
 }
 html.is-ready .loader { opacity: 0; visibility: hidden; }
+html:not(.js) .loader { display: none; }
+html:not(.js) .cursor { display: none; }
 .loader-mark {
   font-size: 22px;
   letter-spacing: 0.02em;
@@ -408,11 +425,12 @@ html.is-ready .loader { opacity: 0; visibility: hidden; }
   backdrop-filter: blur(22px);
   clip-path: inset(0 0 100% 0);
   visibility: hidden;
-  transition: clip-path 0.85s var(--ease), visibility 0.85s;
+  transition: clip-path 0.85s var(--ease), visibility 0s 0.85s;
 }
 .menu-open .mobile-menu {
   clip-path: inset(0 0 0 0);
   visibility: visible;
+  transition: clip-path 0.85s var(--ease), visibility 0s;
 }
 .menu-open { overflow: hidden; }
 .mobile-menu__nav { display: flex; flex-direction: column; }

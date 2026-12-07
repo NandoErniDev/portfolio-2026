@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" class="js">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,12 +17,16 @@
   <meta property="og:title" content="Nando Erni — Handwerk, das man fühlt.">
   <meta property="og:description" content="Portfolio von Nando Erni: Design und Entwicklung für Web und iPhone. Sechs Projekte, alle live.">
   <meta property="og:url" content="https://portfolio.naerdev.ch/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://portfolio.naerdev.ch/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nando Erni — Handwerk, das man fühlt.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nando Erni — Handwerk, das man fühlt.">
   <meta name="twitter:description" content="Portfolio von Nando Erni: Design und Entwicklung für Web und iPhone.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300..700&display=swap">
+  <meta name="twitter:image" content="https://portfolio.naerdev.ch/og.jpg">
+  <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script>document.documentElement.classList.add('js');setTimeout(function(){var r=document.documentElement;if(!r.classList.contains('is-ready')){r.classList.add('is-ready');r.classList.remove('js')}},3200);</script>
   <script type="module" src="/src/main.js"></script>
@@ -83,14 +87,14 @@
       <a href="#process"><span class="mobile-menu__num">04</span>Vorgehen</a>
       <a href="#contact"><span class="mobile-menu__num">05</span>Kontakt</a>
     </nav>
-    <div class="mobile-menu__meta">
+    <footer class="mobile-menu__meta">
       <a href="https://github.com/NandoErniDev" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="https://naerdev.ch" target="_blank" rel="noopener">naerdev.ch ↗</a>
       <span>Zürich, Schweiz</span>
-    </div>
+    </footer>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" id="top">
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner shell">
@@ -206,7 +210,7 @@
         <ol class="projects">
           <li class="project-wrap" style="--i:0">
             <a class="project" href="https://f1.naerdev.ch" target="_blank" rel="noopener"
-               data-preview="/covers/apex.svg" data-cursor="view" data-cursor-label="Ansehen">
+               data-preview="/shots/apex.webp" data-cursor="view" data-cursor-label="Ansehen">
               <span class="project-idx">01</span>
               <span class="project-main">
                 <span class="project-name">APEX GP</span>
@@ -214,13 +218,13 @@
               </span>
               <span class="project-tags"><span>3D</span><span>Spiel</span></span>
               <span class="project-link">Live <span aria-hidden="true">↗</span></span>
-              <img class="project-thumb" src="/covers/apex.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <img class="project-thumb" src="/shots/apex.webp" alt="APEX GP — Startbildschirm des 3D-Rennspiels" width="1200" height="750" loading="lazy" decoding="async">
               <span class="sr-only"> (öffnet in einem neuen Tab)</span>
             </a>
           </li>
           <li class="project-wrap" style="--i:1">
             <a class="project" href="https://lens.naerdev.ch" target="_blank" rel="noopener"
-               data-preview="/covers/lens.svg" data-cursor="view" data-cursor-label="Ansehen">
+               data-preview="/shots/lens.webp" data-cursor="view" data-cursor-label="Ansehen">
               <span class="project-idx">02</span>
               <span class="project-main">
                 <span class="project-name">LENS</span>
@@ -228,13 +232,13 @@
               </span>
               <span class="project-tags"><span>Plattform</span><span>Analyse</span></span>
               <span class="project-link">Live <span aria-hidden="true">↗</span></span>
-              <img class="project-thumb" src="/covers/lens.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <img class="project-thumb" src="/shots/lens.webp" alt="LENS — Startseite der Audit-Plattform" width="1200" height="750" loading="lazy" decoding="async">
               <span class="sr-only"> (öffnet in einem neuen Tab)</span>
             </a>
           </li>
           <li class="project-wrap" style="--i:2">
             <a class="project" href="https://scope.naerdev.ch" target="_blank" rel="noopener"
-               data-preview="/covers/scope.svg" data-cursor="view" data-cursor-label="Ansehen">
+               data-preview="/shots/scope.webp" data-cursor="view" data-cursor-label="Ansehen">
               <span class="project-idx">03</span>
               <span class="project-main">
                 <span class="project-name">SCOPE</span>
@@ -242,13 +246,13 @@
               </span>
               <span class="project-tags"><span>Visualisierung</span><span>Web</span></span>
               <span class="project-link">Live <span aria-hidden="true">↗</span></span>
-              <img class="project-thumb" src="/covers/scope.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <img class="project-thumb" src="/shots/scope.webp" alt="SCOPE — Startseite des Repository-Explorers" width="1200" height="750" loading="lazy" decoding="async">
               <span class="sr-only"> (öffnet in einem neuen Tab)</span>
             </a>
           </li>
           <li class="project-wrap" style="--i:3">
             <a class="project" href="https://request.naerdev.ch" target="_blank" rel="noopener"
-               data-preview="/covers/request.svg" data-cursor="view" data-cursor-label="Ansehen">
+               data-preview="/shots/request.webp" data-cursor="view" data-cursor-label="Ansehen">
               <span class="project-idx">04</span>
               <span class="project-main">
                 <span class="project-name">REQUEST</span>
@@ -256,13 +260,13 @@
               </span>
               <span class="project-tags"><span>Werkzeug</span><span>Produkt</span></span>
               <span class="project-link">Live <span aria-hidden="true">↗</span></span>
-              <img class="project-thumb" src="/covers/request.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <img class="project-thumb" src="/shots/request.webp" alt="REQUEST — API-Client im Browser" width="1200" height="750" loading="lazy" decoding="async">
               <span class="sr-only"> (öffnet in einem neuen Tab)</span>
             </a>
           </li>
           <li class="project-wrap" style="--i:4">
             <a class="project" href="https://schema.naerdev.ch" target="_blank" rel="noopener"
-               data-preview="/covers/schema.svg" data-cursor="view" data-cursor-label="Ansehen">
+               data-preview="/shots/schema.webp" data-cursor="view" data-cursor-label="Ansehen">
               <span class="project-idx">05</span>
               <span class="project-main">
                 <span class="project-name">SCHEMA</span>
@@ -270,13 +274,13 @@
               </span>
               <span class="project-tags"><span>Werkzeug</span><span>Daten</span></span>
               <span class="project-link">Live <span aria-hidden="true">↗</span></span>
-              <img class="project-thumb" src="/covers/schema.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <img class="project-thumb" src="/shots/schema.webp" alt="SCHEMA — Datenbank-Diagramm im Browser" width="1200" height="750" loading="lazy" decoding="async">
               <span class="sr-only"> (öffnet in einem neuen Tab)</span>
             </a>
           </li>
           <li class="project-wrap" style="--i:5">
             <a class="project" href="https://folders.naerdev.ch" target="_blank" rel="noopener"
-               data-preview="/covers/folders.svg" data-cursor="view" data-cursor-label="Ansehen">
+               data-preview="/shots/folders.webp" data-cursor="view" data-cursor-label="Ansehen">
               <span class="project-idx">06</span>
               <span class="project-main">
                 <span class="project-name">Folder Studio</span>
@@ -284,7 +288,7 @@
               </span>
               <span class="project-tags"><span>Design</span><span>Tool</span></span>
               <span class="project-link">Live <span aria-hidden="true">↗</span></span>
-              <img class="project-thumb" src="/covers/folders.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <img class="project-thumb" src="/shots/folders.webp" alt="Folder Studio — Editor für macOS-Ordnericons" width="1200" height="750" loading="lazy" decoding="async">
               <span class="sr-only"> (öffnet in einem neuen Tab)</span>
             </a>
           </li>
@@ -470,7 +474,7 @@
           </a>
         </div>
 
-        <p class="contact-note reveal" style="--d:.2s">
+        <p class="contact-note">
           Zürich, Schweiz — <span data-clock>—:—</span> Uhr
         </p>
       </div>
