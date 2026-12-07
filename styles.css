@@ -8,7 +8,7 @@
   src: url('/fonts/inter-tight-latin.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: 'Instrument Serif';
@@ -256,6 +256,7 @@ html.has-cursor button { cursor: none; }
 html.is-ready .loader { opacity: 0; visibility: hidden; }
 html:not(.js) .loader { display: none; }
 html:not(.js) .cursor { display: none; }
+html:not(.js) .menu-toggle { display: none; }
 .loader-mark {
   font-size: 22px;
   letter-spacing: 0.02em;
@@ -433,6 +434,13 @@ html:not(.js) .cursor { display: none; }
   transition: clip-path 0.85s var(--ease), visibility 0s;
 }
 .menu-open { overflow: hidden; }
+.mobile-menu__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 0;
+}
 .mobile-menu__nav { display: flex; flex-direction: column; }
 .mobile-menu__nav a {
   display: flex;
@@ -470,6 +478,31 @@ html:not(.js) .cursor { display: none; }
   color: var(--paper-faint);
 }
 .mobile-menu__meta a:hover { color: var(--paper); }
+
+/* No-JS mobile navigation */
+noscript { display: block; }
+.nojs-nav { display: none; }
+@media (max-width: 1024px) {
+  .nojs-nav {
+    display: flex;
+    gap: 18px;
+    margin-top: var(--nav-h);
+    padding: 14px var(--pad);
+    border-bottom: 1px solid var(--line-soft);
+    background: rgba(7, 8, 10, 0.94);
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+  }
+  .nojs-nav::-webkit-scrollbar { display: none; }
+  .nojs-nav a { padding: 4px 0; }
+  .nojs-nav a:hover { color: var(--paper); }
+}
 
 /* --------------------------------------------------------------------------
    Shared type & buttons
@@ -1297,12 +1330,12 @@ html.is-ready .hero .line:nth-child(3) .line-inner { transition-delay: 0.42s; }
 .js .hero-foot {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
 html.is-ready .hero-eyebrow { opacity: 1; transform: none; transition-delay: 0.12s; }
-html.is-ready .hero-sub { opacity: 1; transform: none; transition-delay: 0.58s; }
-html.is-ready .hero-actions { opacity: 1; transform: none; transition-delay: 0.68s; }
-html.is-ready .hero-foot { opacity: 1; transform: none; transition-delay: 0.8s; }
+html.is-ready .hero-sub { opacity: 1; transform: none; transition-delay: 0.34s; }
+html.is-ready .hero-actions { opacity: 1; transform: none; transition-delay: 0.46s; }
+html.is-ready .hero-foot { opacity: 1; transform: none; transition-delay: 0.6s; }
 
 .js .project-wrap {
   opacity: 0;
@@ -1446,6 +1479,10 @@ html.is-ready .hero-foot { opacity: 1; transform: none; transition-delay: 0.8s; 
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .loader { transition: none !important; }
+  .loader-mark { animation: none !important; }
+  .loader-line { animation: none !important; transform: scaleX(1) !important; }
+  .hero-copy { transform: none !important; opacity: 1 !important; }
   .js .reveal,
   .js .project-wrap,
   .js .hero-eyebrow,

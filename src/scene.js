@@ -76,12 +76,12 @@ const POSES_DESKTOP = [
 const POSES_MOBILE = [
   { at: 0.00, x: 0.780, y: 0.140, s: 0.22 },
   { at: 0.13, x: 0.960, y: 0.160, s: 0.24 },
-  { at: 0.30, x: 1.300, y: 0.300, s: 0.30 },
-  { at: 0.45, x: 1.350, y: 0.400, s: 0.26 },
-  { at: 0.58, x: 1.400, y: 0.450, s: 0.22 },
-  { at: 0.72, x: 1.450, y: 0.450, s: 0.20 },
-  { at: 0.87, x: 1.400, y: 0.450, s: 0.20 },
-  { at: 1.00, x: 1.400, y: 0.500, s: 0.20 }
+  { at: 0.30, x: 0.900, y: 0.820, s: 0.20 },
+  { at: 0.45, x: 0.880, y: 0.800, s: 0.20 },
+  { at: 0.58, x: 0.900, y: 0.840, s: 0.20 },
+  { at: 0.72, x: 0.920, y: 0.820, s: 0.20 },
+  { at: 0.87, x: 0.880, y: 0.780, s: 0.22 },
+  { at: 1.00, x: 0.880, y: 0.800, s: 0.22 }
 ];
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -137,7 +137,7 @@ export function createScene(canvas) {
     return null;
   }
 
-  const mobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  const mobileBuild = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
   camera.position.set(0, 0, 6.2);
@@ -166,8 +166,8 @@ export function createScene(canvas) {
   const geometry = new THREE.TorusKnotGeometry(
     1.02,
     0.33,
-    mobile ? 180 : 320,
-    mobile ? 30 : 46,
+    mobileBuild ? 180 : 320,
+    mobileBuild ? 30 : 46,
     2,
     3
   );
@@ -194,7 +194,7 @@ export function createScene(canvas) {
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.22));
 
-  const particleCount = mobile ? 260 : 620;
+  const particleCount = mobileBuild ? 260 : 620;
   const positions = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
     positions[i * 3] = (Math.random() - 0.5) * 17;
@@ -204,7 +204,7 @@ export function createScene(canvas) {
   const particleGeometry = new THREE.BufferGeometry();
   particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const particleMaterial = new THREE.PointsMaterial({
-    size: mobile ? 0.028 : 0.023,
+    size: mobileBuild ? 0.028 : 0.023,
     map: makeSparkleTexture(),
     color: 0xe9e1d3,
     transparent: true,
@@ -217,9 +217,12 @@ export function createScene(canvas) {
   scene.add(particles);
 
   const poseQuery = window.matchMedia('(max-width: 900px), (pointer: coarse)');
-  let poses = poseQuery.matches ? POSES_MOBILE : POSES_DESKTOP;
+  let isMobile = poseQuery.matches;
+  let poses = isMobile ? POSES_MOBILE : POSES_DESKTOP;
   poseQuery.addEventListener('change', () => {
-    poses = poseQuery.matches ? POSES_MOBILE : POSES_DESKTOP;
+    isMobile = poseQuery.matches;
+    poses = isMobile ? POSES_MOBILE : POSES_DESKTOP;
+    resize();
   });
 
   const current = {
@@ -235,7 +238,7 @@ export function createScene(canvas) {
   function resize() {
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.8 : 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.8 : 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
@@ -251,7 +254,7 @@ export function createScene(canvas) {
     const motion = reduced ? 0 : 1;
 
     const pose = samplePose(poses, progress);
-    const widthFactor = mobile ? 1 : window.innerWidth < 1400 ? 0.92 : 1;
+    const widthFactor = isMobile ? 1 : window.innerWidth < 1400 ? 0.92 : 1;
     target.x = pose.x;
     target.y = pose.y;
     target.s = pose.s * widthFactor;

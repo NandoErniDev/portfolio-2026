@@ -47,12 +47,16 @@ const canvas = document.getElementById('gl');
 let scene = null;
 import('./scene.js')
   .then(({ createScene }) => {
-    try {
-      scene = createScene(canvas);
-    } catch (error) {
-      console.warn('Scene failed:', error);
-    }
-    if (!scene) html.classList.add('no-webgl');
+    // Let the hero copy paint first: building the environment map and geometry
+    // is the heaviest main-thread task on the page and was delaying the LCP.
+    window.setTimeout(() => {
+      try {
+        scene = createScene(canvas);
+      } catch (error) {
+        console.warn('Scene failed:', error);
+      }
+      if (!scene) html.classList.add('no-webgl');
+    }, 1100);
   })
   .catch((error) => {
     console.warn('Scene module failed:', error);
@@ -98,6 +102,13 @@ if (reduceMotion.matches) {
 const nav = document.getElementById('nav');
 const progressBar = document.querySelector('.progress span');
 const heroCopy = document.querySelector('.hero-copy');
+const resetHeroCopy = () => {
+  if (!heroCopy || !reduceMotion.matches) return;
+  heroCopy.style.transform = '';
+  heroCopy.style.opacity = '';
+};
+reduceMotion.addEventListener('change', resetHeroCopy);
+resetHeroCopy();
 const steps = document.querySelector('[data-steps]');
 const stepsFill = steps ? steps.querySelector('.steps-fill') : null;
 const contactSection = document.getElementById('contact');
@@ -405,7 +416,7 @@ function frame(now) {
   nav?.classList.toggle('is-scrolled', scrollY > 24);
   if (progressBar) progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
 
-  if (heroCopy) {
+  if (heroCopy && !reduceMotion.matches) {
     const heroProgress = clamp(scrollY / Math.max(1, layout.vh), 0, 1.4);
     heroCopy.style.transform = `translate3d(0, ${(heroProgress * (layout.vh < 900 ? 48 : 92)).toFixed(1)}px, 0)`;
     heroCopy.style.opacity = String(clamp(1 - heroProgress * 1.35, 0, 1).toFixed(3));
@@ -444,7 +455,7 @@ function frame(now) {
   if (canvas) {
     const narrowScreen = window.innerWidth <= 900;
     const heroFade = clamp(1 - (scrollY - layout.vh * 0.08) / (layout.vh * 0.5), 0, 1);
-    let targetOpacity = heroFade;
+    let targetOpacity = narrowScreen ? Math.max(heroFade, 0.55) : heroFade;
 
     if (!narrowScreen && layout.contactTop) {
       const distance = layout.contactTop - scrollY;

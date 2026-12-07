@@ -79,19 +79,33 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <nav class="mobile-menu__nav" aria-label="Mobile Navigation">
-      <a href="#work"><span class="mobile-menu__num">01</span>Arbeit</a>
-      <a href="#about"><span class="mobile-menu__num">02</span>Über</a>
-      <a href="#craft"><span class="mobile-menu__num">03</span>Fähigkeiten</a>
-      <a href="#process"><span class="mobile-menu__num">04</span>Vorgehen</a>
-      <a href="#contact"><span class="mobile-menu__num">05</span>Kontakt</a>
+  <noscript>
+    <nav class="nojs-nav" aria-label="Navigation">
+      <a href="#work">Arbeit</a>
+      <a href="#about">Über</a>
+      <a href="#craft">Fähigkeiten</a>
+      <a href="#process">Vorgehen</a>
+      <a href="#contact">Kontakt</a>
     </nav>
-    <footer class="mobile-menu__meta">
-      <a href="https://github.com/NandoErniDev" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://naerdev.ch" target="_blank" rel="noopener">naerdev.ch ↗</a>
-      <span>Zürich, Schweiz</span>
-    </footer>
+  </noscript>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
+    <main class="mobile-menu__main">
+      <h1 class="sr-only">Menü</h1>
+      <nav class="mobile-menu__nav" aria-label="Mobile Navigation">
+        <a href="#work"><span class="mobile-menu__num">01</span>Arbeit</a>
+        <a href="#about"><span class="mobile-menu__num">02</span>Über</a>
+        <a href="#craft"><span class="mobile-menu__num">03</span>Fähigkeiten</a>
+        <a href="#process"><span class="mobile-menu__num">04</span>Vorgehen</a>
+        <a href="#contact"><span class="mobile-menu__num">05</span>Kontakt</a>
+      </nav>
+      <footer class="mobile-menu__meta">
+        <a href="https://github.com/NandoErniDev" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://naerdev.ch" target="_blank" rel="noopener">naerdev.ch ↗</a>
+        <a href="mailto:nando.erni@gmx.ch">E-Mail ↗</a>
+        <span>Zürich, Schweiz</span>
+      </footer>
+    </main>
   </div>
 
   <main id="main" tabindex="-1">
@@ -464,7 +478,11 @@
         </p>
 
         <div class="contact-actions reveal" style="--d:.14s">
-          <a class="btn btn--primary btn--lg" href="https://github.com/NandoErniDev" target="_blank" rel="noopener" data-magnetic>
+          <a class="btn btn--primary btn--lg" href="mailto:nando.erni@gmx.ch">
+            <span class="btn-label">E-Mail</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="https://github.com/NandoErniDev" target="_blank" rel="noopener" data-magnetic>
             <span class="btn-label">GitHub</span>
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -492,6 +510,7 @@
         <a href="#about">Über</a>
         <a href="#craft">Fähigkeiten</a>
         <a href="#contact">Kontakt</a>
+        <a href="mailto:nando.erni@gmx.ch">E-Mail</a>
       </nav>
       <div class="footer-meta">
         <span>© 2026</span>
