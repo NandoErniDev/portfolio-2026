@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js';
+import * as THREE from '../vendor/three.module.min.js';
 
 /* --------------------------------------------------------------------------
    Studio environment — a small HDR equirectangular map built by hand,

@@ -8,7 +8,7 @@ Statische Seite, ohne Framework, mit einer Three.js-Szene, die auf den Scroll re
 ## Stack
 
 - HTML, CSS, Vanilla JS
-- Three.js 0.180 (CDN, `src/scene.js`)
+- Three.js 0.180 (lokal in `vendor/`, `src/scene.js`)
 - Inter Tight und Instrument Serif, selbst gehostet in `fonts/`
 - Projektscreenshots als WebP in `shots/` (Hover-Vorschau, Mobile-Thumbnails)
 
@@ -35,6 +35,7 @@ index.html      Inhalt und Semantik
 styles.css      Designsystem, Layout, Bewegung
 src/main.js     Scroll, Reveals, Menü, Cursor, Vorschau
 src/scene.js    Three.js-Szene und Scroll-Posen
+vendor/         Three.js 0.180, lokal und versioniert
 fonts/          Selbst gehostete WOFF2-Dateien
 shots/          Projektscreenshots (WebP)
 og.jpg          Social-Preview 1200×630

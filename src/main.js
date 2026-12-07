@@ -1,6 +1,7 @@
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const mobileQuery = window.matchMedia('(max-width: 900px), (pointer: coarse)');
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -14,8 +15,6 @@ function revealPage() {
   html.classList.add('is-ready');
 }
 requestAnimationFrame(() => window.setTimeout(revealPage, 420));
-window.addEventListener('load', () => window.setTimeout(revealPage, 220), { once: true });
-window.setTimeout(revealPage, 1800);
 
 /* --------------------------------------------------------------------------
    Clock — Europe/Zurich
@@ -63,7 +62,7 @@ window.setTimeout(() => {
       console.warn('Scene module failed:', error);
       html.classList.add('no-webgl');
     });
-}, 1700);
+}, 1200);
 
 /* --------------------------------------------------------------------------
    Statement words
@@ -206,6 +205,9 @@ const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
 const pageMain = document.getElementById('main');
 const pageFooter = document.querySelector('.footer');
+const navBrand = nav?.querySelector('.brand');
+const navMenu = nav?.querySelector('.nav-menu');
+const navCta = nav?.querySelector('.nav-cta');
 let menuReturnFocus = null;
 
 if (mobileMenu) mobileMenu.inert = true;
@@ -226,6 +228,7 @@ function setMenu(open, restoreFocus = false) {
   }
   if (pageMain) pageMain.inert = open;
   if (pageFooter) pageFooter.inert = open;
+  [navBrand, navMenu, navCta].forEach((el) => { if (el) el.inert = open; });
 
   if (open) {
     window.setTimeout(() => {
@@ -243,7 +246,15 @@ menuButton?.addEventListener('click', () => {
   setMenu(!document.body.classList.contains('menu-open'));
 });
 mobileMenu?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => setMenu(false));
+  link.addEventListener('click', () => {
+    setMenu(false);
+    const href = link.getAttribute('href');
+    if (!href || !href.startsWith('#')) return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
 });
 document.addEventListener('keydown', (event) => {
   if (!document.body.classList.contains('menu-open')) return;
@@ -337,7 +348,7 @@ if (cursor && cursorState.enabled) {
   const setMode = (target) => {
     if (!(target instanceof Element)) return;
     const view = target.closest('[data-cursor="view"]');
-    const interactive = target.closest('a, button, [data-cursor="link"]');
+    const interactive = target.closest('a, button');
     let mode = '';
     if (view) mode = 'view';
     else if (interactive) mode = 'hover';
@@ -455,7 +466,7 @@ function frame(now) {
   }
 
   if (canvas) {
-    const narrowScreen = window.innerWidth <= 900;
+    const narrowScreen = mobileQuery.matches;
     const heroFade = clamp(1 - (scrollY - layout.vh * 0.08) / (layout.vh * 0.5), 0, 1);
     let targetOpacity = narrowScreen ? Math.max(heroFade, 0.55) : heroFade;
 
@@ -465,8 +476,7 @@ function frame(now) {
       targetOpacity = Math.max(targetOpacity, contactFade);
     }
 
-    const ceiling = narrowScreen ? 0.72 : 1;
-    canvasOpacity += (targetOpacity * ceiling - canvasOpacity) * (1 - Math.exp(-7 * delta));
+    canvasOpacity += (targetOpacity - canvasOpacity) * (1 - Math.exp(-7 * delta));
     canvas.style.opacity = canvasOpacity.toFixed(3);
   }
 

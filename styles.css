@@ -481,7 +481,7 @@ html:not(.js) .menu-toggle { display: none; }
 
 /* No-JS mobile navigation */
 noscript { display: block; }
-.nojs-nav { display: none; }
+.nojs-nav { display: none; position: relative; z-index: 2; }
 @media (max-width: 1024px) {
   .nojs-nav {
     display: flex;
