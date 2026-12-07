@@ -216,7 +216,11 @@ export function createScene(canvas) {
   const particles = new THREE.Points(particleGeometry, particleMaterial);
   scene.add(particles);
 
-  const poses = mobile ? POSES_MOBILE : POSES_DESKTOP;
+  const poseQuery = window.matchMedia('(max-width: 900px), (pointer: coarse)');
+  let poses = poseQuery.matches ? POSES_MOBILE : POSES_DESKTOP;
+  poseQuery.addEventListener('change', () => {
+    poses = poseQuery.matches ? POSES_MOBILE : POSES_DESKTOP;
+  });
 
   const current = {
     x: poses[0].x,
