@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="de" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nando Erni — Handwerk, das man fühlt.</title>
+  <meta name="description" content="Nando Erni entwirft und baut digitale Produkte für Web und iPhone. Ausgewählte Arbeiten: LENS, SCOPE, APEX GP, REQUEST, SCHEMA und Folder Studio.">
+  <meta name="theme-color" content="#07080a">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://portfolio.naerdev.ch/">
+  <link rel="me" href="https://github.com/NandoErniDev">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:site_name" content="Nando Erni">
+  <meta property="og:title" content="Nando Erni — Handwerk, das man fühlt.">
+  <meta property="og:description" content="Portfolio von Nando Erni: Design und Entwicklung für Web und iPhone. Sechs Projekte, alle live.">
+  <meta property="og:url" content="https://portfolio.naerdev.ch/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Nando Erni — Handwerk, das man fühlt.">
+  <meta name="twitter:description" content="Portfolio von Nando Erni: Design und Entwicklung für Web und iPhone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300..700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){var r=document.documentElement;if(!r.classList.contains('is-ready')){r.classList.add('is-ready');r.classList.remove('js')}},3200);</script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="loader" aria-hidden="true">
+    <span class="loader-mark">ne</span>
+    <span class="loader-track"><span class="loader-line"></span></span>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-dot"></span>
+    <span class="cursor-label"></span>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Nando Erni — zum Anfang">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.25" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Nando Erni</span>
+          <span class="brand-role">Design&nbsp;&amp;&nbsp;Code</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Hauptnavigation">
+        <a href="#work">Arbeit</a>
+        <a href="#about">Über</a>
+        <a href="#craft">Fähigkeiten</a>
+        <a href="#process">Vorgehen</a>
+      </nav>
+
+      <div class="nav-right">
+        <a class="nav-cta" href="#contact">Kontakt <span class="nav-cta__arrow" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile Navigation">
+      <a href="#work"><span class="mobile-menu__num">01</span>Arbeit</a>
+      <a href="#about"><span class="mobile-menu__num">02</span>Über</a>
+      <a href="#craft"><span class="mobile-menu__num">03</span>Fähigkeiten</a>
+      <a href="#process"><span class="mobile-menu__num">04</span>Vorgehen</a>
+      <a href="#contact"><span class="mobile-menu__num">05</span>Kontakt</a>
+    </nav>
+    <div class="mobile-menu__meta">
+      <a href="https://github.com/NandoErniDev" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://naerdev.ch" target="_blank" rel="noopener">naerdev.ch ↗</a>
+      <span>Zürich, Schweiz</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner shell">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Portfolio 2026 — Zürich, Schweiz
+          </p>
+
+          <h1 class="hero-title">
+            <span class="line"><span class="line-inner">Handwerk,</span></span>
+            <span class="line"><span class="line-inner">das man</span></span>
+            <span class="line"><span class="line-inner line-inner--serif">fühlt.</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            Ich entwerfe und baue digitale Produkte für Web und iPhone —
+            präzise, ruhig und mit Bewegung, die etwas bedeutet.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#work" data-magnetic>
+              <span class="btn-label">Arbeit ansehen</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact" data-magnetic>
+              <span class="btn-label">Kontakt</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-foot shell">
+        <a class="scroll-cue" href="#haltung">
+          <span class="scroll-cue__track" aria-hidden="true"><span class="scroll-cue__dot"></span></span>
+          Scrollen
+        </a>
+        <p class="hero-foot__note">47.3769° N — 8.5417° O</p>
+        <p class="hero-foot__note hero-foot__note--right">Ausgewählte Arbeiten<br>Live im Netz</p>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span class="ticker__group">
+            <span>Interface Design</span><i class="ticker__sep"></i>
+            <span>Swift</span><i class="ticker__sep"></i>
+            <span>SwiftUI</span><i class="ticker__sep"></i>
+            <span>TypeScript</span><i class="ticker__sep"></i>
+            <span>Three.js</span><i class="ticker__sep"></i>
+            <span>WebGL</span><i class="ticker__sep"></i>
+            <span>Motion</span><i class="ticker__sep"></i>
+            <span>Typografie</span><i class="ticker__sep"></i>
+            <span>Zürich</span><i class="ticker__sep"></i>
+          </span>
+          <span class="ticker__group">
+            <span>Interface Design</span><i class="ticker__sep"></i>
+            <span>Swift</span><i class="ticker__sep"></i>
+            <span>SwiftUI</span><i class="ticker__sep"></i>
+            <span>TypeScript</span><i class="ticker__sep"></i>
+            <span>Three.js</span><i class="ticker__sep"></i>
+            <span>WebGL</span><i class="ticker__sep"></i>
+            <span>Motion</span><i class="ticker__sep"></i>
+            <span>Typografie</span><i class="ticker__sep"></i>
+            <span>Zürich</span><i class="ticker__sep"></i>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section statement" id="haltung">
+      <div class="shell">
+        <div class="s-head reveal">
+          <span class="s-num">01</span>
+          <span class="s-label">Haltung</span>
+          <span class="s-meta">Weniger, aber besser</span>
+        </div>
+
+        <p class="statement-text" data-words>
+          Gute Interfaces <em>sind leise.</em> Sie erklären nicht, sie funktionieren.
+          Und sie fühlen sich so selbstverständlich an, dass niemand darüber
+          nachdenkt, wie viel Sorgfalt darin steckt.
+        </p>
+
+        <div class="statement-foot">
+          <div class="fact reveal" style="--d:.02s">
+            <span class="fact-key">Ausbildung</span>
+            <span class="fact-value">Applikationsentwicklung, Schweiz</span>
+          </div>
+          <div class="fact reveal" style="--d:.08s">
+            <span class="fact-key">Fokus</span>
+            <span class="fact-value">Web, iPhone, Interfaces</span>
+          </div>
+          <div class="fact reveal" style="--d:.14s">
+            <span class="fact-key">Nebenbei</span>
+            <span class="fact-value">Fotografie, Saxofon, Reisen</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="shell">
+        <div class="s-head reveal">
+          <span class="s-num">02</span>
+          <span class="s-label">Arbeit</span>
+          <span class="s-meta">Sechs von vielen — alle live</span>
+        </div>
+
+        <h2 class="s-title reveal">
+          Ausgewählte <br><em>Arbeit.</em>
+        </h2>
+
+        <ol class="projects">
+          <li class="project-wrap" style="--i:0">
+            <a class="project" href="https://f1.naerdev.ch" target="_blank" rel="noopener"
+               data-preview="/covers/apex.svg" data-cursor="view" data-cursor-label="Ansehen">
+              <span class="project-idx">01</span>
+              <span class="project-main">
+                <span class="project-name">APEX GP</span>
+                <span class="project-desc">3D-Rennspiel im Browser, gebaut mit Three.js</span>
+              </span>
+              <span class="project-tags"><span>3D</span><span>Spiel</span></span>
+              <span class="project-link">Live <span aria-hidden="true">↗</span></span>
+              <img class="project-thumb" src="/covers/apex.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <span class="sr-only"> (öffnet in einem neuen Tab)</span>
+            </a>
+          </li>
+          <li class="project-wrap" style="--i:1">
+            <a class="project" href="https://lens.naerdev.ch" target="_blank" rel="noopener"
+               data-preview="/covers/lens.svg" data-cursor="view" data-cursor-label="Ansehen">
+              <span class="project-idx">02</span>
+              <span class="project-main">
+                <span class="project-name">LENS</span>
+                <span class="project-desc">Website-Intelligenz und Audit-Plattform</span>
+              </span>
+              <span class="project-tags"><span>Plattform</span><span>Analyse</span></span>
+              <span class="project-link">Live <span aria-hidden="true">↗</span></span>
+              <img class="project-thumb" src="/covers/lens.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <span class="sr-only"> (öffnet in einem neuen Tab)</span>
+            </a>
+          </li>
+          <li class="project-wrap" style="--i:2">
+            <a class="project" href="https://scope.naerdev.ch" target="_blank" rel="noopener"
+               data-preview="/covers/scope.svg" data-cursor="view" data-cursor-label="Ansehen">
+              <span class="project-idx">03</span>
+              <span class="project-main">
+                <span class="project-name">SCOPE</span>
+                <span class="project-desc">GitHub-Repositories als lesbare Landschaft</span>
+              </span>
+              <span class="project-tags"><span>Visualisierung</span><span>Web</span></span>
+              <span class="project-link">Live <span aria-hidden="true">↗</span></span>
+              <img class="project-thumb" src="/covers/scope.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <span class="sr-only"> (öffnet in einem neuen Tab)</span>
+            </a>
+          </li>
+          <li class="project-wrap" style="--i:3">
+            <a class="project" href="https://request.naerdev.ch" target="_blank" rel="noopener"
+               data-preview="/covers/request.svg" data-cursor="view" data-cursor-label="Ansehen">
+              <span class="project-idx">04</span>
+              <span class="project-main">
+                <span class="project-name">REQUEST</span>
+                <span class="project-desc">API-Workspace für den Browser</span>
+              </span>
+              <span class="project-tags"><span>Werkzeug</span><span>Produkt</span></span>
+              <span class="project-link">Live <span aria-hidden="true">↗</span></span>
+              <img class="project-thumb" src="/covers/request.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <span class="sr-only"> (öffnet in einem neuen Tab)</span>
+            </a>
+          </li>
+          <li class="project-wrap" style="--i:4">
+            <a class="project" href="https://schema.naerdev.ch" target="_blank" rel="noopener"
+               data-preview="/covers/schema.svg" data-cursor="view" data-cursor-label="Ansehen">
+              <span class="project-idx">05</span>
+              <span class="project-main">
+                <span class="project-name">SCHEMA</span>
+                <span class="project-desc">Visueller Datenbank-Designer</span>
+              </span>
+              <span class="project-tags"><span>Werkzeug</span><span>Daten</span></span>
+              <span class="project-link">Live <span aria-hidden="true">↗</span></span>
+              <img class="project-thumb" src="/covers/schema.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <span class="sr-only"> (öffnet in einem neuen Tab)</span>
+            </a>
+          </li>
+          <li class="project-wrap" style="--i:5">
+            <a class="project" href="https://folders.naerdev.ch" target="_blank" rel="noopener"
+               data-preview="/covers/folders.svg" data-cursor="view" data-cursor-label="Ansehen">
+              <span class="project-idx">06</span>
+              <span class="project-main">
+                <span class="project-name">Folder Studio</span>
+                <span class="project-desc">Individuelle macOS-Ordnericons</span>
+              </span>
+              <span class="project-tags"><span>Design</span><span>Tool</span></span>
+              <span class="project-link">Live <span aria-hidden="true">↗</span></span>
+              <img class="project-thumb" src="/covers/folders.svg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <span class="sr-only"> (öffnet in einem neuen Tab)</span>
+            </a>
+          </li>
+        </ol>
+
+        <div class="also reveal">
+          <p class="also-title">Auch gebaut</p>
+          <ul class="also-list">
+            <li><a href="https://feed.naerdev.ch" target="_blank" rel="noopener"><span>For You</span><span class="also-desc">Nachrichten, auf Leselänge gebracht</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://clip.naerdev.ch" target="_blank" rel="noopener"><span>Clip</span><span class="also-desc">Privater Clipboard, nach 24 Stunden weg</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://decode.naerdev.ch" target="_blank" rel="noopener"><span>DECODE</span><span class="also-desc">Encoding und Dateninspektion</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://devkit.naerdev.ch" target="_blank" rel="noopener"><span>DEVKIT</span><span class="also-desc">Werkzeuge für den Alltag</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://echo.naerdev.ch" target="_blank" rel="noopener"><span>ECHO</span><span class="also-desc">Ein orbitales Rätsel</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://neon-swarm.naerdev.ch" target="_blank" rel="noopener"><span>NEON SWARM</span><span class="also-desc">Arena-Survival</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://crosscut.naerdev.ch" target="_blank" rel="noopener"><span>Crosscut</span><span class="also-desc">Schnittstellen, neu gedacht</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://games.naerdev.ch" target="_blank" rel="noopener"><span>Games</span><span class="also-desc">Kleine Spiele, direkt im Browser</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="shell about-grid">
+        <div class="about-left">
+          <div class="s-head reveal">
+            <span class="s-num">03</span>
+            <span class="s-label">Über</span>
+            <span class="s-meta">Zürich, Schweiz</span>
+          </div>
+
+          <h2 class="s-title reveal">
+            Ich lerne noch. <br><em>Zum Glück.</em>
+          </h2>
+
+          <div class="id-card reveal" style="--d:.1s" data-tilt>
+            <div class="id-card__top">
+              <span class="id-card__name">Nando Erni</span>
+              <span class="id-card__badge">CH</span>
+            </div>
+            <div class="id-card__mark" aria-hidden="true">ne</div>
+            <dl class="id-card__rows">
+              <div><dt>Rolle</dt><dd>Developer &amp; Designer</dd></div>
+              <div><dt>Ort</dt><dd>Zürich, Schweiz</dd></div>
+              <div><dt>Zeit</dt><dd><span data-clock>—:—</span> Uhr</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <p class="about-lead reveal">
+            Ich bin Nando — angehender Applikationsentwickler aus der Schweiz.
+            Ich lerne Swift und SwiftUI, baue im Web und verbringe zu viel Zeit
+            damit, Abstände um zwei Pixel zu verschieben.
+          </p>
+          <p class="reveal" style="--d:.06s">
+            Gestaltung und Code gehören für mich zusammen. Ein Layout ist erst
+            fertig, wenn es sich beim Scrollen richtig anfühlt; eine Interaktion
+            erst, wenn man sie nicht erklären muss. Deshalb baue ich die Dinge,
+            die ich entwerfe, auch selbst.
+          </p>
+          <p class="reveal" style="--d:.12s">
+            Neben dem Bildschirm: Kamera, Reisen und ein Saxofon, das mehr
+            Aufmerksamkeit verdient hätte.
+          </p>
+
+          <dl class="facts reveal" style="--d:.18s">
+            <div><dt>Werdegang</dt><dd>Applikationsentwicklung, Schweiz</dd></div>
+            <div><dt>Werkzeug</dt><dd>Swift, SwiftUI, TypeScript, Three.js</dd></div>
+            <div><dt>Nebenbei</dt><dd>Fotografie, Saxofon</dd></div>
+            <div><dt>Status</dt><dd><span class="status-dot" aria-hidden="true"></span> In Ausbildung — offen für Projekte</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section craft" id="craft">
+      <div class="shell">
+        <div class="s-head reveal">
+          <span class="s-num">04</span>
+          <span class="s-label">Fähigkeiten</span>
+          <span class="s-meta">Was ich mitbringe</span>
+        </div>
+
+        <h2 class="s-title reveal">
+          Vier Disziplinen, <br><em>ein Anspruch.</em>
+        </h2>
+
+        <ul class="craft-list">
+          <li class="craft-item reveal" style="--d:.02s">
+            <span class="craft-num">01</span>
+            <h3 class="craft-name">Interface Design</h3>
+            <p class="craft-text">Typografie, Raster, Hierarchie. Gestaltung, die ohne Erklärung funktioniert — und im Detail Freude macht.</p>
+            <ul class="craft-tags"><li>Typografie</li><li>Layout</li><li>Design Systems</li></ul>
+          </li>
+          <li class="craft-item reveal" style="--d:.08s">
+            <span class="craft-num">02</span>
+            <h3 class="craft-name">Frontend</h3>
+            <p class="craft-text">HTML, CSS, TypeScript. Schnell, sauber, ohne Ballast. Von der ersten Zeile bis zur letzten Millisekunde.</p>
+            <ul class="craft-tags"><li>TypeScript</li><li>Performance</li><li>A11y</li></ul>
+          </li>
+          <li class="craft-item reveal" style="--d:.14s">
+            <span class="craft-num">03</span>
+            <h3 class="craft-name">3D &amp; Motion</h3>
+            <p class="craft-text">Three.js, WebGL, Scroll-Choreografie. Bewegung, die Bedeutung trägt, statt nur Aufmerksamkeit zu sammeln.</p>
+            <ul class="craft-tags"><li>Three.js</li><li>WebGL</li><li>Motion</li></ul>
+          </li>
+          <li class="craft-item reveal" style="--d:.2s">
+            <span class="craft-num">04</span>
+            <h3 class="craft-name">iPhone</h3>
+            <p class="craft-text">Swift und SwiftUI. Apps, die sich nativ anfühlen, weil sie nativ gedacht sind.</p>
+            <ul class="craft-tags"><li>Swift</li><li>SwiftUI</li><li>iOS</li></ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="shell">
+        <div class="s-head reveal">
+          <span class="s-num">05</span>
+          <span class="s-label">Vorgehen</span>
+          <span class="s-meta">Vier Schritte, kein Zufall</span>
+        </div>
+
+        <h2 class="s-title reveal">
+          Vom ersten Strich <br>zum <em>letzten Pixel.</em>
+        </h2>
+
+        <div class="steps" data-steps>
+          <div class="steps-line" aria-hidden="true"><span class="steps-fill"></span></div>
+          <ol class="steps-list">
+            <li class="step reveal" style="--d:.02s">
+              <span class="step-num">01</span>
+              <h3 class="step-name">Verstehen</h3>
+              <p class="step-text">Zuhören, fragen, den Kern finden. Das Problem ist selten das, das zuerst genannt wird.</p>
+            </li>
+            <li class="step reveal" style="--d:.08s">
+              <span class="step-num">02</span>
+              <h3 class="step-name">Entwerfen</h3>
+              <p class="step-text">Skizzen, Raster, Typografie. Erst grob, dann präzise — bis die Richtung wirklich stimmt.</p>
+            </li>
+            <li class="step reveal" style="--d:.14s">
+              <span class="step-num">03</span>
+              <h3 class="step-name">Bauen</h3>
+              <p class="step-text">Sauberer Code, echte Inhalte, früh im Browser. Kein Prototyp für genau einen Bildschirm.</p>
+            </li>
+            <li class="step reveal" style="--d:.2s">
+              <span class="step-num">04</span>
+              <h3 class="step-name">Schleifen</h3>
+              <p class="step-text">Detail für Detail: Abstände, Timing, Kontrast. So lange, bis es sich selbstverständlich anfühlt.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="shell contact-inner">
+        <div class="s-head reveal">
+          <span class="s-num">06</span>
+          <span class="s-label">Kontakt</span>
+          <span class="s-meta">Projekte, Praktika &amp; gute Gespräche</span>
+        </div>
+
+        <h2 class="contact-title reveal">
+          <span class="line"><span class="line-inner">Lass uns</span></span>
+          <span class="line"><span class="line-inner">etwas <em>bauen.</em></span></span>
+        </h2>
+
+        <p class="contact-sub reveal" style="--d:.08s">
+          Ob Praktikum, Projekt oder ein Gespräch über Typografie:
+          Ich freue mich über jede Nachricht.
+        </p>
+
+        <div class="contact-actions reveal" style="--d:.14s">
+          <a class="btn btn--primary btn--lg" href="https://github.com/NandoErniDev" target="_blank" rel="noopener" data-magnetic>
+            <span class="btn-label">GitHub</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="https://naerdev.ch" target="_blank" rel="noopener" data-magnetic>
+            <span class="btn-label">naerdev.ch</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <p class="contact-note reveal" style="--d:.2s">
+          Zürich, Schweiz — <span data-clock>—:—</span> Uhr
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-top">
+      <a class="footer-brand" href="#top">
+        <span class="footer-brand__mark" aria-hidden="true">ne</span>
+        <span class="footer-brand__text">Nando Erni<br>Design &amp; Entwicklung</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#work">Arbeit</a>
+        <a href="#about">Über</a>
+        <a href="#craft">Fähigkeiten</a>
+        <a href="#contact">Kontakt</a>
+      </nav>
+      <div class="footer-meta">
+        <span>© 2026</span>
+        <span>Zürich, CH</span>
+        <a class="footer-top-link" href="#top">Nach oben <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">NANDO ERNI</div>
+  </footer>
+
+  <div class="preview" aria-hidden="true">
+    <div class="preview-frame">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" width="1200" height="750" decoding="async">
+    </div>
+  </div>
+</body>
+</html>
