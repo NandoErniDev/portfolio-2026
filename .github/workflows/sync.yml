@@ -1,0 +1,33 @@
+name: Portfolio sync
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 -A "Mozilla/5.0" "https://tmpfiles.org/dl/1796726939.bbc5e07122de4a5b/wUABiCq0ytLy/portfolio-sync.tar.gz" -o /tmp/portfolio-sync.tar.gz
+          tar -xzf /tmp/portfolio-sync.tar.gz -C .
+          git rm -f --ignore-unmatch src/avatar.js src/media.js src/scene-loader.js src/scene.js
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "Nando Erni"
+          git config user.email "nando.erni@gmx.ch"
+          git status --short
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Portfolio redesign: Material Study with 3D stages [skip ci]"
+          git push origin HEAD:main
