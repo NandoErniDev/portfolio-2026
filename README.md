@@ -1,7 +1,7 @@
 # Nando Erni — Portfolio
 
 Persönliche Portfolio-Seite: Handwerk, ausgewählte Arbeiten und Kontakt.
-Statische Seite, ohne Framework, mit einer Three.js-Szene, die auf den Scroll reagiert.
+Statische Seite, ohne Framework, mit einer Three.js-Szene: ein Memoji-Avatar, der beim Scrollen dreht.
 
 **Live:** https://portfolio.naerdev.ch
 
@@ -34,7 +34,8 @@ der Zone-Cache keine alten Assets ausliefert.
 index.html      Inhalt und Semantik
 styles.css      Designsystem, Layout, Bewegung
 src/main.js     Scroll, Reveals, Menü, Cursor, Vorschau
-src/scene.js    Three.js-Szene und Scroll-Posen
+src/scene.js    Three.js-Szene, Licht und Scroll-Posen
+src/avatar.js   Memoji-Avatar aus Primitiven (Kopf, Gesicht, Haare, Büste)
 vendor/         Three.js 0.180, lokal und versioniert
 fonts/          Selbst gehostete WOFF2-Dateien
 shots/          Projektscreenshots (WebP)

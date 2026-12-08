@@ -1349,18 +1349,6 @@ html.is-ready .hero-foot { opacity: 1; transform: none; transition-delay: 0.6s; 
    No-WebGL fallback
    -------------------------------------------------------------------------- */
 .no-webgl #gl { display: none; }
-.no-webgl .hero-scrim::after {
-  content: '';
-  position: absolute;
-  right: 4vw;
-  top: 18vh;
-  width: min(44vw, 620px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #ffffff 0%, #cfc6b8 22%, #83807a 48%, #2a2d33 76%, #101216 92%);
-  box-shadow: 0 50px 140px rgba(0, 0, 0, 0.65);
-  opacity: 0.85;
-}
 
 /* --------------------------------------------------------------------------
    Responsive

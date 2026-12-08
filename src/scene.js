@@ -1,8 +1,9 @@
 import * as THREE from '../vendor/three.module.min.js';
+import { createAvatar } from './avatar.js';
 
 /* --------------------------------------------------------------------------
    Studio environment — a small HDR equirectangular map built by hand,
-   so the chrome has warm and cool highlights instead of a flat grey.
+   so the avatar has warm and cool highlights instead of a flat grey.
    -------------------------------------------------------------------------- */
 function buildEnvironment() {
   const W = 512;
@@ -63,25 +64,26 @@ function buildEnvironment() {
    Scroll poses. Positions are screen fractions (0–1), scale is relative.
    -------------------------------------------------------------------------- */
 const POSES_DESKTOP = [
-  { at: 0.00, x: 0.715, y: 0.500, s: 0.86 },
-  { at: 0.13, x: 0.770, y: 0.460, s: 0.78 },
-  { at: 0.30, x: 1.300, y: 0.420, s: 0.60 },
-  { at: 0.45, x: 1.340, y: 0.520, s: 0.50 },
-  { at: 0.58, x: 1.360, y: 0.500, s: 0.42 },
-  { at: 0.72, x: 1.320, y: 0.500, s: 0.36 },
-  { at: 0.87, x: 0.790, y: 0.640, s: 0.68 },
-  { at: 1.00, x: 0.800, y: 0.660, s: 0.72 }
+  { at: 0.00, x: 0.735, y: 0.490, s: 0.64 },
+  { at: 0.13, x: 0.790, y: 0.460, s: 0.60 },
+  { at: 0.30, x: 1.300, y: 0.420, s: 0.58 },
+  { at: 0.45, x: 1.340, y: 0.520, s: 0.48 },
+  { at: 0.58, x: 1.360, y: 0.500, s: 0.40 },
+  { at: 0.72, x: 1.320, y: 0.500, s: 0.34 },
+  { at: 0.87, x: 1.380, y: 0.600, s: 0.34 },
+  { at: 1.00, x: 1.400, y: 0.600, s: 0.34 }
 ];
 
+// On phones only the head is shown, as a floating memoji above the hero copy.
 const POSES_MOBILE = [
-  { at: 0.00, x: 0.780, y: 0.140, s: 0.22 },
-  { at: 0.13, x: 0.960, y: 0.160, s: 0.24 },
-  { at: 0.30, x: 0.900, y: 0.820, s: 0.20 },
-  { at: 0.45, x: 0.880, y: 0.800, s: 0.20 },
-  { at: 0.58, x: 0.900, y: 0.840, s: 0.20 },
-  { at: 0.72, x: 0.920, y: 0.820, s: 0.20 },
-  { at: 0.87, x: 0.880, y: 0.780, s: 0.22 },
-  { at: 1.00, x: 0.880, y: 0.800, s: 0.22 }
+  { at: 0.00, x: 0.755, y: 0.180, s: 0.36 },
+  { at: 0.13, x: 0.900, y: 0.200, s: 0.34 },
+  { at: 0.30, x: 1.300, y: 0.500, s: 0.30 },
+  { at: 0.45, x: 1.360, y: 0.500, s: 0.30 },
+  { at: 0.58, x: 1.380, y: 0.500, s: 0.30 },
+  { at: 0.72, x: 1.340, y: 0.500, s: 0.30 },
+  { at: 0.87, x: 1.320, y: 0.500, s: 0.30 },
+  { at: 1.00, x: 1.340, y: 0.500, s: 0.30 }
 ];
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -163,36 +165,23 @@ export function createScene(canvas) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const geometry = new THREE.TorusKnotGeometry(
-    1.02,
-    0.33,
-    mobileBuild ? 180 : 320,
-    mobileBuild ? 30 : 46,
-    2,
-    3
-  );
+  const avatar = createAvatar();
+  avatar.setBustVisible(!mobileBuild);
+  root.add(avatar.group);
 
-  const material = new THREE.MeshPhysicalMaterial({
-    color: 0xf2eee7,
-    metalness: 1,
-    roughness: 0.125,
-    envMapIntensity: 1.7,
-    iridescence: 0.16,
-    iridescenceIOR: 1.3
-  });
-
-  const knot = new THREE.Mesh(geometry, material);
-  root.add(knot);
-
-  const key = new THREE.DirectionalLight(0xfff2df, 2.2);
+  const key = new THREE.DirectionalLight(0xfff2df, 1.8);
   key.position.set(3.4, 4.2, 4.6);
   scene.add(key);
 
-  const rim = new THREE.DirectionalLight(0x9db8ff, 1.2);
+  const fill = new THREE.DirectionalLight(0xffdcc0, 0.5);
+  fill.position.set(-3.2, 1.6, 3.4);
+  scene.add(fill);
+
+  const rim = new THREE.DirectionalLight(0x9db8ff, 1.05);
   rim.position.set(-4.2, -2.4, -3.2);
   scene.add(rim);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.2));
 
   const particleCount = mobileBuild ? 260 : 620;
   const positions = new Float32Array(particleCount * 3);
@@ -222,6 +211,7 @@ export function createScene(canvas) {
   poseQuery.addEventListener('change', () => {
     isMobile = poseQuery.matches;
     poses = isMobile ? POSES_MOBILE : POSES_DESKTOP;
+    avatar.setBustVisible(!isMobile);
     resize();
   });
 
@@ -232,6 +222,7 @@ export function createScene(canvas) {
   };
   const target = { x: poses[0].x, y: poses[0].y, s: 0 };
   const pointerSmooth = { x: 0, y: 0 };
+  let spinOffset = 0;
 
   let introStart = null;
 
@@ -247,7 +238,7 @@ export function createScene(canvas) {
 
   resize();
 
-  function render(time, progress, pointer, delta, reduced, draw = true) {
+  function render(time, progress, pointer, delta, reduced, draw = true, velocity = 0) {
     if (introStart === null) introStart = time;
 
     const dt = Math.min(0.06, Math.max(0.001, delta || 0.016));
@@ -279,12 +270,26 @@ export function createScene(canvas) {
     const visibleWidth = visibleHeight * camera.aspect;
 
     root.position.x = (current.x - 0.5) * visibleWidth;
-    root.position.y = (0.5 - current.y) * visibleHeight;
+    root.position.y = (0.5 - current.y) * visibleHeight + Math.sin(time * 1.05) * 0.022 * motion * intro;
     root.scale.setScalar(Math.max(0.0001, current.s * intro));
 
-    root.rotation.y = progress * 7.2 + time * 0.085 * motion + pointerSmooth.x * 0.22;
-    root.rotation.x = Math.sin(progress * 3.2) * 0.34 + pointerSmooth.y * 0.18;
-    root.rotation.z = Math.sin(progress * 2.1) * 0.1;
+    // Scrolling flicks the bust into a spin that eases back to face the
+    // viewer; a small position-based turn keeps the hero responding even
+    // on a slow scroll.
+    const viewport = Math.max(1, window.innerHeight);
+    const heroWeight = 1 - smoothstep(clamp((window.scrollY / viewport - 0.85) / 0.5, 0, 1));
+    spinOffset = clamp(spinOffset + velocity * 0.006 * motion * heroWeight, -Math.PI * 1.5, Math.PI * 1.5);
+    spinOffset *= Math.exp(-2.6 * dt);
+    const heroTurn = Math.sin(clamp(window.scrollY / viewport, 0, 1) * Math.PI) * 0.55 * motion;
+    const pageYaw = Math.sin(progress * Math.PI * 2) * 0.08 * motion;
+    const idleYaw = Math.sin(time * 0.5) * 0.045 * motion;
+
+    avatar.setOrientation(
+      spinOffset * heroWeight + heroTurn + pageYaw + idleYaw + pointerSmooth.x * 0.26 * motion,
+      pointerSmooth.y * 0.12 * motion + Math.sin(time * 0.37) * 0.02 * motion,
+      Math.sin(time * 0.31) * 0.025 * motion
+    );
+    avatar.update(time, reduced, pointer.x, pointer.y);
 
     particles.rotation.y = progress * 0.55 + time * 0.006 * motion;
     particles.rotation.x = progress * 0.12;
