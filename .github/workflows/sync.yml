@@ -10,16 +10,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Fetch and apply sources
         run: |
-          curl -fsSL "https://tmpfiles.org/dl/wzAminhPOaB1/portfolio-sync.tar.gz" -o /tmp/portfolio-sync.tar.gz
-          tar -xzf /tmp/portfolio-sync.tar.gz
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          curl -fsSL --max-time 120 "https://tmpfiles.org/dl/1796718863.db11f3c486b4ef52/wzAminhPOaB1/portfolio-sync.tar.gz" -o /tmp/portfolio-sync.tar.gz
+          tar -tzf /tmp/portfolio-sync.tar.gz > /dev/null
+          tar -xzf /tmp/portfolio-sync.tar.gz -C .
+          git config user.name "Nando Erni"
+          git config user.email "nando.erni@gmx.ch"
           git add src/avatar.js src/scene.js src/main.js build.sh README.md styles.css
           if git diff --cached --quiet; then
             echo "No source changes."
             exit 0
           fi
-          git commit -m "Sync portfolio sources [skip ci]"
-          git push
+          git commit -m "Add memoji avatar to the hero [skip ci]"
+          git push origin HEAD:main
+      - name: Remove one-shot workflow
+        if: always()
+        run: |
+          git rm -f .github/workflows/sync.yml || true
+          git commit -m "Remove temporary sync workflow [skip ci]" || true
+          git push origin HEAD:main || true
