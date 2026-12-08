@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nando Erni — Design &amp; Code, Zürich</title>
-  <meta name="description" content="Nando Erni entwirft und baut digitale Produkte für Web und iPhone. Portfolio 2026: sechs Arbeiten, alle live — von APEX GP bis Folder Studio.">
-  <meta name="theme-color" content="#ece7dc">
+  <title>Nando Erni — Apps für Web und iPhone</title>
+  <meta name="description" content="Vierzehn Apps für Web und iPhone. APEX GP, LENS, SCOPE, REQUEST, SCHEMA, Folder Studio und mehr. Alle live, alle von Nando Erni gebaut.">
+  <meta name="theme-color" content="#fbfbfd">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://portfolio.naerdev.ch/">
   <link rel="me" href="https://github.com/NandoErniDev">
@@ -14,502 +14,622 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_CH">
   <meta property="og:site_name" content="Nando Erni">
-  <meta property="og:title" content="Nando Erni — Design &amp; Code, Zürich">
-  <meta property="og:description" content="Portfolio 2026: digitale Produkte für Web und iPhone. Sechs Arbeiten, alle live.">
+  <meta property="og:title" content="Nando Erni — Vierzehn Apps. Ein Bildschirm.">
+  <meta property="og:description" content="Apps für Web und iPhone: APEX GP, LENS, SCOPE, REQUEST, SCHEMA, Folder Studio und acht weitere. Alle live.">
   <meta property="og:url" content="https://portfolio.naerdev.ch/">
-  <meta property="og:image" content="https://portfolio.naerdev.ch/og.jpg">
+  <meta property="og:image" content="https://portfolio.naerdev.ch/og.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nando Erni — Design &amp; Code, Zürich">
+  <meta property="og:image:alt" content="Nando Erni — ein iPhone mit den eigenen Apps auf dem Home-Bildschirm">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nando Erni — Design &amp; Code, Zürich">
-  <meta name="twitter:description" content="Portfolio 2026: digitale Produkte für Web und iPhone.">
-  <meta name="twitter:image" content="https://portfolio.naerdev.ch/og.jpg">
+  <meta name="twitter:title" content="Nando Erni — Vierzehn Apps. Ein Bildschirm.">
+  <meta name="twitter:description" content="Apps für Web und iPhone. Alle live.">
+  <meta name="twitter:image" content="https://portfolio.naerdev.ch/og.jpg?v=2">
 
   <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <script>document.documentElement.classList.add('js');setTimeout(function(){var r=document.documentElement;if(!r.classList.contains('is-ready')){r.classList.add('is-ready');r.classList.remove('js')}},3200);</script>
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-  <div class="loader" aria-hidden="true">
-    <div class="loader-mark">N<span>E</span></div>
-    <div class="loader-bar"><span></span></div>
-    <p class="loader-meta">Portfolio 2026 — Zürich</p>
-  </div>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="sbi" viewBox="0 0 66 12">
+      <g fill="currentColor">
+        <rect x="0" y="8" width="3" height="4" rx="1"/>
+        <rect x="5" y="6" width="3" height="6" rx="1"/>
+        <rect x="10" y="3.5" width="3" height="8.5" rx="1"/>
+        <rect x="15" y="1" width="3" height="11" rx="1"/>
+        <path d="M23.9 4.5a9.8 9.8 0 0 1 12.2 0l-1.6 1.9a7.3 7.3 0 0 0-9 0z"/>
+        <path d="M26.4 7.2a6.1 6.1 0 0 1 7.2 0l-1.6 1.9a3.6 3.6 0 0 0-4 0z"/>
+        <circle cx="30" cy="10.4" r="1.2"/>
+        <rect x="41" y="1" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/>
+        <rect x="43" y="3" width="15" height="7" rx="1.8"/>
+        <path d="M63.5 4.2v4.2c1.2-.4 1.9-1.1 1.9-2.1s-.7-1.7-1.9-2.1z" opacity=".45"/>
+      </g>
+    </symbol>
+  </svg>
 
-  <div class="grain" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><span></span></div>
-
-  <div class="cursor" aria-hidden="true">
-    <span class="cursor-dot"></span>
-    <span class="cursor-ring"></span>
-    <span class="cursor-label"></span>
-  </div>
-
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#top" aria-label="Nando Erni — zum Anfang">
-        <span class="brand-mark" aria-hidden="true"><span>N</span><i></i></span>
-        <span class="brand-text">
-          <span class="brand-name">Nando Erni</span>
-          <span class="brand-role">Design &amp; Code</span>
-        </span>
+  <header class="globalnav">
+    <div class="globalnav__inner">
+      <a class="globalnav__brand" href="#top" aria-label="Nando Erni — zum Anfang">
+        <span class="mark" aria-hidden="true">N</span><span>Nando Erni</span>
       </a>
-
-      <nav class="nav-menu" aria-label="Hauptnavigation">
-        <a href="#work">Arbeit</a>
+      <nav class="globalnav__links" aria-label="Hauptnavigation">
+        <a href="#apps">Apps</a>
+        <a href="#alle-apps">Alle Apps</a>
+        <a href="#design">Design</a>
         <a href="#about">Über</a>
-        <a href="#craft">Fähigkeiten</a>
-        <a href="#process">Vorgehen</a>
+        <a href="#contact">Kontakt</a>
       </nav>
-
-      <div class="nav-right">
-        <a class="nav-cta" href="#contact">Kontakt <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
-          <span></span><span></span>
-        </button>
-      </div>
+      <a class="globalnav__cta" href="mailto:nando.erni@gmx.ch">E-Mail</a>
     </div>
   </header>
 
-  <noscript>
-    <nav class="nojs-nav" aria-label="Navigation">
-      <a href="#work">Arbeit</a>
-      <a href="#about">Über</a>
-      <a href="#craft">Fähigkeiten</a>
-      <a href="#process">Vorgehen</a>
-      <a href="#contact">Kontakt</a>
-    </nav>
-  </noscript>
-
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
-    <nav class="mobile-menu__nav" aria-label="Mobile Navigation">
-      <a href="#work"><span>01</span>Arbeit</a>
-      <a href="#about"><span>02</span>Über</a>
-      <a href="#craft"><span>03</span>Fähigkeiten</a>
-      <a href="#process"><span>04</span>Vorgehen</a>
-      <a href="#contact"><span>05</span>Kontakt</a>
-    </nav>
-    <div class="mobile-menu__foot">
-      <a href="https://github.com/NandoErniDev" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://naerdev.ch" target="_blank" rel="noopener">naerdev.ch ↗</a>
-      <a href="mailto:nando.erni@gmx.ch">E-Mail ↗</a>
-      <span>Zürich, Schweiz — <span data-clock>—:—</span></span>
+  <div class="localnav">
+    <div class="localnav__inner">
+      <a class="localnav__title" href="#top">Nando Erni</a>
+      <nav class="localnav__links" aria-label="Seitennavigation">
+        <a href="#apps">Apps</a>
+        <a href="#alle-apps">Alle Apps</a>
+        <a href="#design">Design</a>
+        <a href="#about">Über</a>
+      </nav>
+      <a class="localnav__cta" href="#contact">Kontakt</a>
     </div>
   </div>
 
   <main id="main" tabindex="-1">
     <section class="hero" id="top">
-      <div class="hero-grid shell">
-        <p class="eyebrow hero-eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Portfolio 2026 — Zürich, Schweiz
+      <div class="hero__inner">
+        <p class="hero__eyebrow reveal">Portfolio 2026</p>
+        <h1 class="hero__title reveal">Nando Erni<span aria-hidden="true">.</span></h1>
+        <p class="hero__tagline reveal">Vierzehn Apps. Ein Bildschirm.</p>
+        <p class="hero__sub reveal">Produkte für Web und iPhone. Entworfen, gebaut und live gestellt in Zürich.</p>
+        <p class="hero__links reveal">
+          <a class="link" href="#alle-apps">Alle Apps ansehen <span aria-hidden="true">›</span></a>
+          <a class="link" href="#contact">Kontakt <span aria-hidden="true">›</span></a>
         </p>
 
-        <h1 class="hero-name">
-          <span class="hero-name__line"><span class="hero-name__inner">Nando</span></span>
-          <span class="hero-name__line"><span class="hero-name__inner">Erni<span class="hero-name__dot">.</span></span></span>
-        </h1>
-
-        <div class="hero-bottom">
-          <p class="hero-sub">
-            Ich entwerfe und baue digitale Produkte für Web und iPhone —
-            präzise, ruhig und mit Bewegung, die etwas bedeutet.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#work" data-magnetic>
-              <span>Arbeit ansehen</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="#contact" data-magnetic>Kontakt</a>
+        <div class="hero__device">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="phone phone--hero" data-phone data-tilt>
+            <div class="phone__rails" aria-hidden="true"><i style="--z:-4px"></i><i style="--z:-3px"></i><i style="--z:-2px"></i><i style="--z:-1px"></i><i style="--z:0px"></i><i style="--z:1px"></i><i style="--z:2px"></i><i style="--z:3px"></i><i style="--z:4px"></i></div>
+            <div class="phone__body">
+              <div class="phone__bezel">
+                <div class="phone__screen">
+                  <div class="phone__ui">
+                    <div class="ui ui--home is-active">
+                      <div class="home-wall" aria-hidden="true"></div>
+                      <div class="statusbar"><span>9:41</span><svg class="status-icons" viewBox="0 0 66 12" aria-hidden="true"><use href="#sbi"/></svg></div>
+                      <div class="home-widget">
+                        <div class="home-widget__top"><span>Portfolio 2026</span><i aria-hidden="true"></i></div>
+                        <div class="home-widget__main"><span class="home-widget__name">Nando<br>Erni</span><span class="home-widget__count">14<b>Apps</b></span></div>
+                        <div class="home-widget__foot"><span>Zürich, Schweiz</span><span class="home-widget__live">Alle live</span></div>
+                      </div>
+                      <div class="home-grid">
+                        <a class="appicon" href="https://f1.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--apex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17c3-1 4-6 7-6s3 4 6 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="17.4" cy="13.8" r="2" fill="#fff"/></svg></span><span class="appicon__label">APEX GP</span></a>
+                        <a class="appicon" href="https://lens.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--lens"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="12" r="2.2" fill="#fff"/><path d="M12 5.4v3.2M18.6 12h-3.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="appicon__label">LENS</span></a>
+                        <a class="appicon" href="https://scope.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--scope"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 8.4 10.4 16M16.6 10.2 12.4 16.8M8.2 7.6l7.6 1.6" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><circle cx="6.4" cy="7.2" r="2.1" fill="#fff"/><circle cx="18" cy="9.2" r="1.7" fill="#fff"/><circle cx="11.2" cy="18" r="1.9" fill="#fff"/></svg></span><span class="appicon__label">SCOPE</span></a>
+                        <a class="appicon" href="https://request.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h11l-3-3M18.5 15.5h-11l3 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="appicon__label">REQUEST</span></a>
+                        <a class="appicon" href="https://schema.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--schema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="6.4" height="6.4" rx="1.5" fill="#fff"/><rect x="13.1" y="13.1" width="6.4" height="6.4" rx="1.5" fill="#fff" opacity=".62"/><path d="M10.9 7.7h3.2a2 2 0 0 1 2 2v3.4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></span><span class="appicon__label">SCHEMA</span></a>
+                        <a class="appicon" href="https://folders.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h3.1l1.9 2.1h5.8A2.6 2.6 0 0 1 20 10.7v4.7a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 15.4z" fill="#fff" opacity=".94"/></svg></span><span class="appicon__label">Folder</span></a>
+                        <a class="appicon" href="https://feed.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--feed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="14" height="12" rx="1.6" fill="none" stroke="#2b2418" stroke-width="1.4"/><path d="M8 9.4h5.2M8 12.2h8M8 15h5.6" stroke="#2b2418" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="appicon__label">For You</span></a>
+                        <a class="appicon" href="https://clip.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 12.4 14 6.8a3 3 0 0 1 4.2 4.2l-7 7a5 5 0 0 1-7.1-7.1l6.3-6.3" fill="none" stroke="#064e3b" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="appicon__label">Clip</span></a>
+                        <a class="appicon" href="https://decode.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--decode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6.2-5 5.8 5 5.8M15 6.2l5 5.8-5 5.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="appicon__label">DECODE</span></a>
+                        <a class="appicon" href="https://devkit.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--devkit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="6.3" height="6.3" rx="1.3" fill="#fff"/><rect x="13.2" y="4.5" width="6.3" height="6.3" rx="1.3" fill="#fff" opacity=".55"/><rect x="4.5" y="13.2" width="6.3" height="6.3" rx="1.3" fill="#fff" opacity=".55"/><rect x="13.2" y="13.2" width="6.3" height="6.3" rx="1.3" fill="#fff"/></svg></span><span class="appicon__label">DEVKIT</span></a>
+                        <a class="appicon" href="https://echo.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--echo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.2" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><circle cx="12" cy="12" r="1.4" fill="#fff"/></svg></span><span class="appicon__label">ECHO</span></a>
+                        <a class="appicon" href="https://crosscut.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--crosscut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="appicon__label">Crosscut</span></a>
+                        <a class="appicon" href="https://games.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="7.8" width="16.4" height="9" rx="4.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M7.6 10.4v4M5.6 12.4h4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="15.4" cy="11.4" r="1" fill="#fff"/><circle cx="17.4" cy="13.4" r="1" fill="#fff"/></svg></span><span class="appicon__label">Games</span></a>
+                        <a class="appicon" href="https://neon-swarm.naerdev.ch" target="_blank" rel="noopener"><span class="tile tile--swarm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2" fill="#fff"/><circle cx="15.5" cy="6.8" r="1.4" fill="#fff" opacity=".8"/><circle cx="17.2" cy="13.6" r="2.1" fill="#fff"/><circle cx="10.4" cy="16.4" r="1.6" fill="#fff" opacity=".85"/><circle cx="6.2" cy="13.2" r="1.1" fill="#fff" opacity=".6"/></svg></span><span class="appicon__label">Swarm</span></a>
+                      </div>
+                      <div class="home-dots" aria-hidden="true"><i class="is-on"></i><i></i></div>
+                      <div class="home-dock">
+                        <a class="dockicon" href="mailto:nando.erni@gmx.ch" aria-label="E-Mail schreiben"><span class="tile tile--mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6.4" width="16" height="11.2" rx="2.2" fill="none" stroke="#fff" stroke-width="1.5"/><path d="m4.8 7.6 7.2 5.4 7.2-5.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span></a>
+                        <a class="dockicon" href="https://github.com/NandoErniDev" target="_blank" rel="noopener" aria-label="GitHub"><span class="tile tile--github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 19.2c-3.8 1.1-3.8-2-5-2.4m10 4.2v-3c0-.9.1-1.3-.4-1.8 2.2-.2 4.5-1.1 4.5-4.9a3.8 3.8 0 0 0-1-2.6 3.5 3.5 0 0 0-.1-2.6s-.8-.3-2.7 1a9.3 9.3 0 0 0-4.8 0c-1.9-1.3-2.7-1-2.7-1a3.5 3.5 0 0 0-.1 2.6 3.8 3.8 0 0 0-1 2.6c0 3.8 2.3 4.7 4.5 4.9-.6.6-.6 1.2-.5 1.8v3.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                        <a class="dockicon" href="https://naerdev.ch" target="_blank" rel="noopener" aria-label="naerdev.ch"><span class="tile tile--naer">n<span>.</span></span></a>
+                        <a class="dockicon" href="#contact" aria-label="Kontakt"><span class="tile tile--contact">N</span></a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="phone__gloss" aria-hidden="true"></div>
+                  <span class="phone__island" aria-hidden="true"></span>
+                  <span class="phone__homebar" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <div class="phone__buttons" aria-hidden="true"><i class="pb pb--action"></i><i class="pb pb--up"></i><i class="pb pb--down"></i><i class="pb pb--power"></i></div>
           </div>
-          <p class="hero-note"><span class="live-dot" aria-hidden="true"></span> In Ausbildung — offen für Projekte</p>
+          <p class="hero__hint">Tippe eine App an, um sie zu öffnen.</p>
         </div>
+      </div>
+    </section>
 
-        <figure class="stage stage--monogram" data-stage="monogram" role="img" aria-label="Interaktives 3D-Monogramm: ein verchromtes N, das sich mit der Maus und beim Scrollen dreht.">
-          <canvas class="stage-canvas" aria-hidden="true"></canvas>
-          <div class="stage-fallback" aria-hidden="true"><span>N</span></div>
-          <div class="stage-grid" aria-hidden="true"></div>
-          <div class="stage-ui stage-ui--top"><span>Obj. 01 / Monogram</span><span class="stage-live"><i></i>WebGL</span></div>
-          <div class="stage-ui stage-ui--bottom"><span>Form &amp; Code</span><span>Nº 26</span></div>
-          <figcaption class="stage-hint"><span aria-hidden="true">↔</span> Ziehen zum Drehen</figcaption>
-        </figure>
+    <section class="highlights" aria-label="Überblick">
+      <div class="highlights__inner">
+        <a class="highlight reveal" href="#alle-apps"><span class="highlight__value">14</span><span class="highlight__label">Apps, alle live</span><span class="highlight__arrow" aria-hidden="true">›</span></a>
+        <a class="highlight reveal" href="#apps"><span class="highlight__value">6</span><span class="highlight__label">Apps im Detail</span><span class="highlight__arrow" aria-hidden="true">›</span></a>
+        <div class="highlight reveal"><span class="highlight__value highlight__value--text">CSS</span><span class="highlight__label">3D ohne WebGL</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="apps">
+      <div class="section__head">
+        <p class="eyebrow reveal">Die Apps</p>
+        <h2 class="section__title reveal">Sechs Apps im Detail.</h2>
+        <p class="section__lead reveal">Scrolle durch die Auswahl. Das iPhone wechselt die App.</p>
       </div>
 
-      <div class="hero-foot shell">
-        <a class="scroll-cue" href="#haltung">
-          <span class="scroll-line" aria-hidden="true"><span></span></span>
-          Scrollen
+      <div class="showcase" data-showcase>
+        <div class="showcase__sticky">
+          <div class="showcase__inner">
+            <div class="showcase__stage">
+              <div class="showcase__glow" aria-hidden="true"></div>
+              <div class="phone phone--stage" data-phone data-stage-phone aria-hidden="true">
+                <div class="phone__rails"><i style="--z:-4px"></i><i style="--z:-3px"></i><i style="--z:-2px"></i><i style="--z:-1px"></i><i style="--z:0px"></i><i style="--z:1px"></i><i style="--z:2px"></i><i style="--z:3px"></i><i style="--z:4px"></i></div>
+                <div class="phone__body">
+                  <div class="phone__bezel">
+                    <div class="phone__screen">
+                      <div class="phone__ui">
+                        <div class="ui ui--apex is-active">
+                          <div class="statusbar statusbar--light"><span>9:41</span><svg class="status-icons" viewBox="0 0 66 12" aria-hidden="true"><use href="#sbi"/></svg></div>
+                          <div class="apex-head">
+                            <div><p class="apex-kicker">Monaco · Runde 3 / 5</p><h4>Grand Prix</h4></div>
+                            <span class="apex-pause"><i></i><i></i></span>
+                          </div>
+                          <div class="apex-map">
+                            <svg viewBox="0 0 340 300" aria-hidden="true">
+                              <path class="apex-track" d="M62 244H282C302 244 310 233 310 214V176C310 158 300 149 282 149H238C220 149 212 140 212 122V78C212 60 202 51 184 51H116C98 51 88 60 88 78V104C88 122 78 131 60 131H44C30 131 24 139 24 153V214C24 232 36 244 62 244Z"/>
+                              <path class="apex-start" d="M150 244h22"/>
+                              <circle class="apex-node" cx="310" cy="196" r="5"/>
+                            </svg>
+                            <span class="apex-car"><i></i></span>
+                          </div>
+                          <div class="apex-readout">
+                            <div class="apex-speed"><b>284</b><span>km/h</span></div>
+                            <div class="apex-gear"><span>Gang</span><b>6</b></div>
+                          </div>
+                          <div class="apex-sectors"><span>S1 <b>24.1</b></span><span>S2 <b>31.8</b></span><span class="is-best">S3 <b>16.4</b></span></div>
+                          <div class="apex-laps">
+                            <div><span>Letzte Runde</span><b>1:12.408</b></div>
+                            <div class="is-best"><span>Beste Runde</span><b>1:11.902</b></div>
+                          </div>
+                        </div>
+                        <div class="ui ui--lens">
+                          <div class="statusbar"><span>9:41</span><svg class="status-icons" viewBox="0 0 66 12" aria-hidden="true"><use href="#sbi"/></svg></div>
+                          <div class="ios-nav"><b class="lens-logo">LENS<i></i></b><span class="ios-avatar">NE</span></div>
+                          <div class="lens-head"><h4>naerdev.ch</h4><p>Audit · heute, 09:12</p></div>
+                          <div class="lens-score">
+                            <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#e8ebef" stroke-width="9"/><circle cx="60" cy="60" r="50" fill="none" stroke="#18a058" stroke-width="9" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="25" transform="rotate(-90 60 60)"/></svg>
+                            <span class="score-num">92</span>
+                            <div class="lens-score__copy"><span class="ios-tag ios-tag--green">Gut</span><b>Gesamtnote</b><p>4 von 4 Bereichen bestanden</p></div>
+                          </div>
+                          <div class="lens-grid">
+                            <div class="lens-metric"><span>Performance</span><b>96</b><i><em style="width:96%"></em></i></div>
+                            <div class="lens-metric"><span>Barrierefreiheit</span><b>100</b><i><em style="width:100%"></em></i></div>
+                            <div class="lens-metric"><span>SEO</span><b>94</b><i><em style="width:94%"></em></i></div>
+                            <div class="lens-metric"><span>Best Practices</span><b>100</b><i><em style="width:100%"></em></i></div>
+                          </div>
+                          <div class="lens-list">
+                            <div><span class="ios-dot ios-dot--green"></span>Alle Bilder haben Alt-Texte<b>100</b></div>
+                            <div><span class="ios-dot ios-dot--green"></span>Kontraste geprüft<b>98</b></div>
+                            <div><span class="ios-dot ios-dot--amber"></span>Drei Links ohne Text<b>72</b></div>
+                          </div>
+                          <div class="ios-tabbar">
+                            <span class="ios-tab is-active"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Übersicht</span>
+                            <span class="ios-tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Scans</span>
+                            <span class="ios-tab"><svg viewBox="0 0 24 24"><path d="M6 19V9M12 19V5M18 19v-6"/></svg>Berichte</span>
+                            <span class="ios-tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Mehr</span>
+                          </div>
+                        </div>
+
+                        <div class="ui ui--scope">
+                          <div class="statusbar statusbar--light"><span>9:41</span><svg class="status-icons" viewBox="0 0 66 12" aria-hidden="true"><use href="#sbi"/></svg></div>
+                          <div class="ios-nav ios-nav--dark"><b>SCOPE</b><span class="ios-icon-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></span></div>
+                          <div class="scope-head"><h4>naerdev</h4><p>24 Repositories · 9 Sprachen</p></div>
+                          <div class="scope-graph">
+                            <svg viewBox="0 0 350 320" aria-hidden="true">
+                              <g class="scope-edges"><path d="M105 96 210 74M105 96l60 108M210 74l46 96M165 204l86-34M165 204l-52 56M251 170l44 62"/></g>
+                              <g class="scope-nodes">
+                                <circle cx="105" cy="96" r="26" fill="#1c2330"/><circle cx="105" cy="96" r="7" fill="#ff4a1c"/>
+                                <circle cx="210" cy="74" r="18" fill="#1c2330"/><circle cx="210" cy="74" r="5" fill="#6ea8ff"/>
+                                <circle cx="165" cy="204" r="22" fill="#1c2330"/><circle cx="165" cy="204" r="6" fill="#6ee7b7"/>
+                                <circle cx="251" cy="170" r="14" fill="#1c2330"/><circle cx="251" cy="170" r="4" fill="#fbbf24"/>
+                                <circle cx="113" cy="260" r="10" fill="#1c2330"/><circle cx="113" cy="260" r="3" fill="#a78bfa"/>
+                                <circle cx="295" cy="232" r="12" fill="#1c2330"/><circle cx="295" cy="232" r="3.5" fill="#f472b6"/>
+                              </g>
+                              <g class="scope-labels"><text x="105" y="142" text-anchor="middle">apex-gp</text><text x="210" y="50" text-anchor="middle">lens</text><text x="165" y="244" text-anchor="middle">scope</text><text x="251" y="198" text-anchor="middle">portfolio</text><text x="113" y="286" text-anchor="middle">decode</text><text x="295" y="258" text-anchor="middle">devkit</text></g>
+                            </svg>
+                            <div class="scope-legend"><span><i class="is-orange"></i>TypeScript</span><span><i class="is-blue"></i>CSS</span><span><i class="is-green"></i>Swift</span></div>
+                          </div>
+                          <div class="scope-card">
+                            <div class="scope-card__top"><span class="tile tile--scope"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2" fill="#fff"/><circle cx="17" cy="9" r="1.6" fill="#fff"/><circle cx="11" cy="17" r="1.8" fill="#fff"/><path d="m8 8 2 7M16 10l-4 6" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg></span><div><b>scope</b><span>TypeScript · 128 Commits</span></div><span class="ios-tag ios-tag--dark">Aktiv</span></div>
+                            <div class="scope-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:44%"></i><i style="height:78%"></i><i style="height:56%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:62%"></i><i style="height:100%"></i><i style="height:74%"></i></div>
+                          </div>
+                          <div class="ios-tabbar ios-tabbar--dark">
+                            <span class="ios-tab is-active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>Karte</span>
+                            <span class="ios-tab"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Listen</span>
+                            <span class="ios-tab"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Aktivität</span>
+                          </div>
+                        </div>
+
+                        <div class="ui ui--request">
+                          <div class="statusbar"><span>9:41</span><svg class="status-icons" viewBox="0 0 66 12" aria-hidden="true"><use href="#sbi"/></svg></div>
+                          <div class="ios-nav"><b>REQUEST</b><span class="ios-chip">naerdev</span></div>
+                          <div class="req-bar"><span class="req-method">GET</span><span class="req-url">api.naerdev.ch/v1/projects</span><span class="req-send">Senden</span></div>
+                          <div class="ios-seg"><span class="is-active">Params</span><span>Headers</span><span>Body</span></div>
+                          <div class="req-response">
+                            <div class="req-status"><span class="ios-tag ios-tag--green">200 OK</span><span>84 ms</span><span>1.2 KB</span></div>
+                            <pre><code>{
+  <span class="k">"ok"</span>: <span class="b">true</span>,
+  <span class="k">"count"</span>: <span class="n">14</span>,
+  <span class="k">"items"</span>: [
+    { <span class="k">"name"</span>: <span class="s">"APEX GP"</span>, <span class="k">"live"</span>: <span class="b">true</span> },
+    { <span class="k">"name"</span>: <span class="s">"LENS"</span>, <span class="k">"live"</span>: <span class="b">true</span> },
+    { <span class="k">"name"</span>: <span class="s">"SCOPE"</span>, <span class="k">"live"</span>: <span class="b">true</span> },
+    { <span class="k">"name"</span>: <span class="s">"REQUEST"</span>, <span class="k">"live"</span>: <span class="b">true</span> }
+  ]
+}</code></pre>
+                          </div>
+                          <div class="req-foot"><span>Letzte Anfrage · 09:41</span><span>HTTPS</span></div>
+                          <div class="ios-tabbar">
+                            <span class="ios-tab is-active"><svg viewBox="0 0 24 24"><path d="M5 8h11l-3-3M19 16H8l3 3"/></svg>Anfrage</span>
+                            <span class="ios-tab"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Verlauf</span>
+                            <span class="ios-tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Umgebung</span>
+                          </div>
+                        </div>
+                        <div class="ui ui--schema">
+                          <div class="statusbar"><span>9:41</span><svg class="status-icons" viewBox="0 0 66 12" aria-hidden="true"><use href="#sbi"/></svg></div>
+                          <div class="ios-nav"><b>SCHEMA</b><span class="ios-chip">shop.db</span></div>
+                          <div class="schema-tools"><span class="is-active">+ Tabelle</span><span>Beziehung</span><span class="schema-zoom">100 %</span></div>
+                          <div class="schema-canvas">
+                            <svg class="schema-links" viewBox="0 0 390 600" aria-hidden="true"><path d="M170 128c40 0 36 62 70 62"/><path d="M170 128c34 0 30 200 54 200"/><path d="M240 190c-30 0-26 138-50 138"/></svg>
+                            <div class="schema-table schema-table--users">
+                              <div class="schema-table__head"><span class="schema-table__icon">▦</span><b>users</b><i>12</i></div>
+                              <div class="schema-table__row"><b>id</b><span>int</span><em>PK</em></div>
+                              <div class="schema-table__row"><b>name</b><span>text</span></div>
+                              <div class="schema-table__row"><b>email</b><span>text</span></div>
+                            </div>
+                            <div class="schema-table schema-table--sessions">
+                              <div class="schema-table__head"><span class="schema-table__icon">▦</span><b>sessions</b><i>8</i></div>
+                              <div class="schema-table__row"><b>id</b><span>int</span><em>PK</em></div>
+                              <div class="schema-table__row"><b>user_id</b><span>int</span><em class="fk">FK</em></div>
+                              <div class="schema-table__row"><b>token</b><span>text</span></div>
+                            </div>
+                            <div class="schema-table schema-table--orders is-selected">
+                              <div class="schema-table__head"><span class="schema-table__icon">▦</span><b>orders</b><i>24</i></div>
+                              <div class="schema-table__row"><b>id</b><span>int</span><em>PK</em></div>
+                              <div class="schema-table__row"><b>user_id</b><span>int</span><em class="fk">FK</em></div>
+                              <div class="schema-table__row"><b>total</b><span>numeric</span></div>
+                            </div>
+                          </div>
+                          <div class="schema-actions"><span class="schema-sql">SQL ansehen</span><span class="schema-run">Ausführen</span></div>
+                        </div>
+
+                        <div class="ui ui--folder">
+                          <div class="statusbar"><span>9:41</span><svg class="status-icons" viewBox="0 0 66 12" aria-hidden="true"><use href="#sbi"/></svg></div>
+                          <div class="ios-nav"><b>Folder Studio</b><span class="ios-chip ios-chip--dark">Fertig</span></div>
+                          <div class="folder-preview">
+                            <svg viewBox="0 0 240 190" aria-hidden="true">
+                              <defs><linearGradient id="folderGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb371"/><stop offset=".52" stop-color="#ff6a2a"/><stop offset="1" stop-color="#d63a0e"/></linearGradient></defs>
+                              <path d="M18 56c0-11 9-20 20-20h52l20 22h72c11 0 20 9 20 20v70c0 11-9 20-20 20H38c-11 0-20-9-20-20z" fill="url(#folderGrad)"/>
+                              <path d="M18 56c0-11 9-20 20-20h52l20 22h72c11 0 20 9 20 20v6H18z" fill="#fff" opacity=".13"/>
+                              <path d="M18 92h204v54c0 11-9 20-20 20H38c-11 0-20-9-20-20z" fill="#000" opacity=".06"/>
+                            </svg>
+                            <span class="folder-badge">240 px</span>
+                          </div>
+                          <div class="folder-panel">
+                            <div class="folder-row"><span class="folder-label">Farbe</span><span class="folder-value">Orange</span></div>
+                            <div class="folder-swatches"><i class="is-on" style="--c1:#ffb371;--c2:#d63a0e"></i><i style="--c1:#93c5fd;--c2:#1d4ed8"></i><i style="--c1:#c4b5fd;--c2:#6d28d9"></i><i style="--c1:#6ee7b7;--c2:#047857"></i><i style="--c1:#fde68a;--c2:#b45309"></i><i style="--c1:#f9a8d4;--c2:#be185d"></i></div>
+                            <div class="folder-slider"><span>Radius</span><i><b style="width:38%"></b></i><em>38 %</em></div>
+                            <div class="folder-row"><span class="folder-label">Form</span><span class="folder-value">Klassisch</span></div>
+                            <div class="folder-styles"><i class="is-on"><svg viewBox="0 0 24 24"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h3.1l1.9 2.1h5.8A2.6 2.6 0 0 1 20 10.7v4.7a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 15.4z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M4 9.5A3.5 3.5 0 0 1 7.5 6h2.8l1.7 2h4.5A3.5 3.5 0 0 1 20 11.5v3A3.5 3.5 0 0 1 16.5 18h-9A3.5 3.5 0 0 1 4 14.5z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h3.1l1.9 2.1h5.8A2.6 2.6 0 0 1 20 10.7v4.7a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 15.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></div>
+                          </div>
+                          <div class="folder-cta">Exportieren</div>
+                        </div>
+                      </div>
+                      <div class="phone__gloss"></div>
+                      <span class="phone__island"></span>
+                      <span class="phone__homebar"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="phone__buttons"><i class="pb pb--action"></i><i class="pb pb--up"></i><i class="pb pb--down"></i><i class="pb pb--power"></i></div>
+              </div>
+            </div>
+
+            <div class="showcase__copy">
+              <p class="eyebrow">Im Detail</p>
+              <div class="showcase__slides">
+                <article class="slide is-active" data-slide>
+                  <span class="slide__index">01 · Spiel</span>
+                  <h3>Rennen. Direkt im Browser.</h3>
+                  <p>3D-Rennspiel mit Three.js. Strecke, Fahrphysik und Rundenzeiten laufen in Echtzeit.</p>
+                  <div class="slide__chips"><span>Three.js</span><span>WebGL</span><span>Echtzeit</span></div>
+                  <a class="link" href="https://f1.naerdev.ch" target="_blank" rel="noopener">APEX GP öffnen <span aria-hidden="true">›</span></a>
+                </article>
+                <article class="slide" data-slide>
+                  <span class="slide__index">02 · Plattform</span>
+                  <h3>Deine Website, bewertet.</h3>
+                  <p>Performance, Barrierefreiheit und SEO in einem Durchlauf. Mit Gesamtnote und Befunden.</p>
+                  <div class="slide__chips"><span>Analyse</span><span>Web</span><span>Berichte</span></div>
+                  <a class="link" href="https://lens.naerdev.ch" target="_blank" rel="noopener">LENS öffnen <span aria-hidden="true">›</span></a>
+                </article>
+                <article class="slide" data-slide>
+                  <span class="slide__index">03 · Visualisierung</span>
+                  <h3>Repositories als Karte.</h3>
+                  <p>GitHub-Repos werden zu einer Landschaft: Aktivität, Sprachen und Verbindungen auf einen Blick.</p>
+                  <div class="slide__chips"><span>Visualisierung</span><span>GitHub API</span></div>
+                  <a class="link" href="https://scope.naerdev.ch" target="_blank" rel="noopener">SCOPE öffnen <span aria-hidden="true">›</span></a>
+                </article>
+                <article class="slide" data-slide>
+                  <span class="slide__index">04 · Werkzeug</span>
+                  <h3>APIs testen. Ohne Tab-Chaos.</h3>
+                  <p>Anfragen, Umgebungen und Antworten in einem Workspace. Im Browser, ohne Installation.</p>
+                  <div class="slide__chips"><span>API</span><span>Werkzeug</span><span>Browser</span></div>
+                  <a class="link" href="https://request.naerdev.ch" target="_blank" rel="noopener">REQUEST öffnen <span aria-hidden="true">›</span></a>
+                </article>
+                <article class="slide" data-slide>
+                  <span class="slide__index">05 · Daten</span>
+                  <h3>Datenbanken zeichnen, nicht tippen.</h3>
+                  <p>Tabellen, Beziehungen und SQL in einer visuellen Oberfläche. Änderungen sofort sichtbar.</p>
+                  <div class="slide__chips"><span>Datenbank</span><span>Design</span></div>
+                  <a class="link" href="https://schema.naerdev.ch" target="_blank" rel="noopener">SCHEMA öffnen <span aria-hidden="true">›</span></a>
+                </article>
+                <article class="slide" data-slide>
+                  <span class="slide__index">06 · Design</span>
+                  <h3>Ordner, die man wiedererkennt.</h3>
+                  <p>Eigene macOS-Ordnericons: Farbe, Form und Export in wenigen Schritten.</p>
+                  <div class="slide__chips"><span>Design</span><span>Export</span></div>
+                  <a class="link" href="https://folders.naerdev.ch" target="_blank" rel="noopener">Folder Studio öffnen <span aria-hidden="true">›</span></a>
+                </article>
+              </div>
+              <div class="showcase__foot">
+                <div class="showcase__bar"><span data-showbar></span></div>
+                <span class="showcase__count" data-count>01 / 06</span>
+                <div class="showcase__dots" role="group" aria-label="App auswählen">
+                  <button type="button" data-dot="0" aria-label="APEX GP" aria-current="true"></button>
+                  <button type="button" data-dot="1" aria-label="LENS"></button>
+                  <button type="button" data-dot="2" aria-label="SCOPE"></button>
+                  <button type="button" data-dot="3" aria-label="REQUEST"></button>
+                  <button type="button" data-dot="4" aria-label="SCHEMA"></button>
+                  <button type="button" data-dot="5" aria-label="Folder Studio"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript>
+          <style>
+            .showcase { height: auto !important; }
+            .showcase__sticky { position: static; height: auto; }
+            .showcase__inner { display: block; height: auto; padding: 0 22px 40px; }
+            .showcase__stage { display: none; }
+            .showcase__slides { position: static; min-height: 0; }
+            .slide { position: static; opacity: 1; visibility: visible; transform: none; padding: 20px 0; border-top: 1px solid var(--line); }
+            .showcase__copy > .eyebrow { display: none; }
+          </style>
+        </noscript>
+      </div>
+    </section>
+    <section class="section section--soft" id="alle-apps">
+      <div class="section__head">
+        <p class="eyebrow reveal">Alle Apps</p>
+        <h2 class="section__title reveal">Vierzehn Apps. Alle live.</h2>
+        <p class="section__lead reveal">Sechs stehen oben im Detail. Hier sind alle — vom Rennspiel bis zum Ordner-Editor.</p>
+      </div>
+      <div class="applist reveal">
+        <a class="approw" href="https://f1.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--apex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17c3-1 4-6 7-6s3 4 6 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="17.4" cy="13.8" r="2" fill="#fff"/></svg></span>
+          <span class="approw__text"><span class="approw__name">APEX GP</span><span class="approw__desc">3D-Rennspiel im Browser</span></span><span class="approw__open">Öffnen</span>
         </a>
-        <p>47.3769° N — 8.5417° O</p>
-        <p class="hero-foot__right">Sechs Arbeiten <span class="sep" aria-hidden="true">/</span> alle live</p>
-      </div>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          <div class="ticker__group">
-            <span>Interface Design</span><i></i><span>Swift</span><i></i><span>SwiftUI</span><i></i><span>TypeScript</span><i></i><span>Three.js</span><i></i><span>WebGL</span><i></i><span>Motion</span><i></i><span>Typografie</span><i></i><span>Zürich</span><i></i>
-          </div>
-          <div class="ticker__group">
-            <span>Interface Design</span><i></i><span>Swift</span><i></i><span>SwiftUI</span><i></i><span>TypeScript</span><i></i><span>Three.js</span><i></i><span>WebGL</span><i></i><span>Motion</span><i></i><span>Typografie</span><i></i><span>Zürich</span><i></i>
-          </div>
-        </div>
+        <a class="approw" href="https://lens.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--lens"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="12" r="2.2" fill="#fff"/></svg></span>
+          <span class="approw__text"><span class="approw__name">LENS</span><span class="approw__desc">Website-Audit und Analyse</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://scope.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--scope"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 8.4 10.4 16M16.6 10.2 12.4 16.8" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><circle cx="6.4" cy="7.2" r="2.1" fill="#fff"/><circle cx="18" cy="9.2" r="1.7" fill="#fff"/><circle cx="11.2" cy="18" r="1.9" fill="#fff"/></svg></span>
+          <span class="approw__text"><span class="approw__name">SCOPE</span><span class="approw__desc">GitHub-Repositories als Landschaft</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://request.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h11l-3-3M18.5 15.5h-11l3 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="approw__text"><span class="approw__name">REQUEST</span><span class="approw__desc">API-Workspace für den Browser</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://schema.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--schema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="6.4" height="6.4" rx="1.5" fill="#fff"/><rect x="13.1" y="13.1" width="6.4" height="6.4" rx="1.5" fill="#fff" opacity=".62"/><path d="M10.9 7.7h3.2a2 2 0 0 1 2 2v3.4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></span>
+          <span class="approw__text"><span class="approw__name">SCHEMA</span><span class="approw__desc">Visueller Datenbank-Designer</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://folders.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h3.1l1.9 2.1h5.8A2.6 2.6 0 0 1 20 10.7v4.7a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 15.4z" fill="#fff" opacity=".94"/></svg></span>
+          <span class="approw__text"><span class="approw__name">Folder Studio</span><span class="approw__desc">Individuelle macOS-Ordnericons</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://feed.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--feed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="14" height="12" rx="1.6" fill="none" stroke="#2b2418" stroke-width="1.4"/><path d="M8 9.4h5.2M8 12.2h8M8 15h5.6" stroke="#2b2418" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+          <span class="approw__text"><span class="approw__name">For You</span><span class="approw__desc">Nachrichten, auf Leselänge gebracht</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://clip.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 12.4 14 6.8a3 3 0 0 1 4.2 4.2l-7 7a5 5 0 0 1-7.1-7.1l6.3-6.3" fill="none" stroke="#064e3b" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="approw__text"><span class="approw__name">Clip</span><span class="approw__desc">Privater Clipboard, nach 24 Stunden weg</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://decode.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--decode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6.2-5 5.8 5 5.8M15 6.2l5 5.8-5 5.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="approw__text"><span class="approw__name">DECODE</span><span class="approw__desc">Encoding und Dateninspektion</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://devkit.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--devkit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="6.3" height="6.3" rx="1.3" fill="#fff"/><rect x="13.2" y="4.5" width="6.3" height="6.3" rx="1.3" fill="#fff" opacity=".55"/><rect x="4.5" y="13.2" width="6.3" height="6.3" rx="1.3" fill="#fff" opacity=".55"/><rect x="13.2" y="13.2" width="6.3" height="6.3" rx="1.3" fill="#fff"/></svg></span>
+          <span class="approw__text"><span class="approw__name">DEVKIT</span><span class="approw__desc">Werkzeuge für den Alltag</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://echo.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--echo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.2" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><circle cx="12" cy="12" r="1.4" fill="#fff"/></svg></span>
+          <span class="approw__text"><span class="approw__name">ECHO</span><span class="approw__desc">Ein orbitales Rätsel</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://crosscut.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--crosscut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <span class="approw__text"><span class="approw__name">Crosscut</span><span class="approw__desc">Schnittstellen, neu gedacht</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://games.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="7.8" width="16.4" height="9" rx="4.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M7.6 10.4v4M5.6 12.4h4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="15.4" cy="11.4" r="1" fill="#fff"/><circle cx="17.4" cy="13.4" r="1" fill="#fff"/></svg></span>
+          <span class="approw__text"><span class="approw__name">Games</span><span class="approw__desc">Kleine Spiele, direkt im Browser</span></span><span class="approw__open">Öffnen</span>
+        </a>
+        <a class="approw" href="https://neon-swarm.naerdev.ch" target="_blank" rel="noopener">
+          <span class="tile tile--swarm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2" fill="#fff"/><circle cx="15.5" cy="6.8" r="1.4" fill="#fff" opacity=".8"/><circle cx="17.2" cy="13.6" r="2.1" fill="#fff"/><circle cx="10.4" cy="16.4" r="1.6" fill="#fff"/></svg></span>
+          <span class="approw__text"><span class="approw__name">NEON SWARM</span><span class="approw__desc">Arena-Survival</span></span><span class="approw__open">Öffnen</span>
+        </a>
       </div>
     </section>
 
-    <section class="section intro" id="haltung">
-      <div class="shell">
-        <div class="s-head reveal">
-          <span class="s-num">01</span>
-          <span class="s-label">Haltung</span>
-          <span class="s-meta">Weniger, aber besser</span>
-        </div>
-
-        <p class="statement-text" data-words>
-          Gute Interfaces <em>sind leise.</em> Sie erklären nicht, sie funktionieren.
-          Und sie fühlen sich so selbstverständlich an, dass niemand darüber
-          nachdenkt, wie viel Sorgfalt darin steckt.
-        </p>
-
-        <div class="statement-foot">
-          <div class="fact reveal" style="--d:.02s">
-            <span class="fact-key">Ausbildung</span>
-            <span class="fact-value">Applikationsentwicklung, Schweiz</span>
-          </div>
-          <div class="fact reveal" style="--d:.08s">
-            <span class="fact-key">Fokus</span>
-            <span class="fact-value">Web, iPhone, Interfaces</span>
-          </div>
-          <div class="fact reveal" style="--d:.14s">
-            <span class="fact-key">Nebenbei</span>
-            <span class="fact-value">Fotografie, Saxofon, Reisen</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section work" id="work">
-      <div class="shell">
-        <div class="s-head reveal">
-          <span class="s-num">02</span>
-          <span class="s-label">Arbeit</span>
-          <span class="s-meta">Sechs von vielen — alle live</span>
-        </div>
-
-        <div class="work-head">
-          <h2 class="s-title reveal">Ausgewählte <em>Arbeit.</em></h2>
-          <p class="work-intro reveal" style="--d:.06s">
-            Produkte, Werkzeuge und Experimente. Jedes Stück ist gebaut,
-            nicht nur gezeichnet — und im Netz zu benutzen.
-          </p>
-        </div>
-
-        <div class="rail-wrap reveal">
-          <div class="rail" data-rail tabindex="0" aria-label="Projektgalerie, horizontal scrollbar">
-            <div class="rail-track">
-              <a class="work-card" href="https://f1.naerdev.ch" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Ansehen">
-                <span class="work-card__media">
-                  <img src="/shots/apex.webp" alt="APEX GP — Startbildschirm des 3D-Rennspiels" width="1200" height="750" loading="lazy" decoding="async">
-                  <span class="work-card__index">01</span>
-                  <span class="work-card__view">Ansehen ↗</span>
-                </span>
-                <span class="work-card__meta">
-                  <span class="work-card__row"><span class="work-card__name">APEX GP</span><span class="work-card__tags"><span>3D</span><span>Spiel</span></span></span>
-                  <span class="work-card__desc">3D-Rennspiel im Browser, gebaut mit Three.js</span>
-                </span>
-              </a>
-
-              <a class="work-card" href="https://lens.naerdev.ch" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Ansehen">
-                <span class="work-card__media">
-                  <img src="/shots/lens.webp" alt="LENS — Startseite der Audit-Plattform" width="1200" height="750" loading="lazy" decoding="async">
-                  <span class="work-card__index">02</span>
-                  <span class="work-card__view">Ansehen ↗</span>
-                </span>
-                <span class="work-card__meta">
-                  <span class="work-card__row"><span class="work-card__name">LENS</span><span class="work-card__tags"><span>Plattform</span><span>Analyse</span></span></span>
-                  <span class="work-card__desc">Website-Intelligenz und Audit-Plattform</span>
-                </span>
-              </a>
-
-              <a class="work-card" href="https://scope.naerdev.ch" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Ansehen">
-                <span class="work-card__media">
-                  <img src="/shots/scope.webp" alt="SCOPE — Startseite des Repository-Explorers" width="1200" height="750" loading="lazy" decoding="async">
-                  <span class="work-card__index">03</span>
-                  <span class="work-card__view">Ansehen ↗</span>
-                </span>
-                <span class="work-card__meta">
-                  <span class="work-card__row"><span class="work-card__name">SCOPE</span><span class="work-card__tags"><span>Visualisierung</span><span>Web</span></span></span>
-                  <span class="work-card__desc">GitHub-Repositories als lesbare Landschaft</span>
-                </span>
-              </a>
-
-              <a class="work-card" href="https://request.naerdev.ch" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Ansehen">
-                <span class="work-card__media">
-                  <img src="/shots/request.webp" alt="REQUEST — API-Client im Browser" width="1200" height="750" loading="lazy" decoding="async">
-                  <span class="work-card__index">04</span>
-                  <span class="work-card__view">Ansehen ↗</span>
-                </span>
-                <span class="work-card__meta">
-                  <span class="work-card__row"><span class="work-card__name">REQUEST</span><span class="work-card__tags"><span>Werkzeug</span><span>Produkt</span></span></span>
-                  <span class="work-card__desc">API-Workspace für den Browser</span>
-                </span>
-              </a>
-
-              <a class="work-card" href="https://schema.naerdev.ch" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Ansehen">
-                <span class="work-card__media">
-                  <img src="/shots/schema.webp" alt="SCHEMA — Datenbank-Diagramm im Browser" width="1200" height="750" loading="lazy" decoding="async">
-                  <span class="work-card__index">05</span>
-                  <span class="work-card__view">Ansehen ↗</span>
-                </span>
-                <span class="work-card__meta">
-                  <span class="work-card__row"><span class="work-card__name">SCHEMA</span><span class="work-card__tags"><span>Werkzeug</span><span>Daten</span></span></span>
-                  <span class="work-card__desc">Visueller Datenbank-Designer</span>
-                </span>
-              </a>
-
-              <a class="work-card" href="https://folders.naerdev.ch" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Ansehen">
-                <span class="work-card__media">
-                  <img src="/shots/folders.webp" alt="Folder Studio — Editor für macOS-Ordnericons" width="1200" height="750" loading="lazy" decoding="async">
-                  <span class="work-card__index">06</span>
-                  <span class="work-card__view">Ansehen ↗</span>
-                </span>
-                <span class="work-card__meta">
-                  <span class="work-card__row"><span class="work-card__name">Folder Studio</span><span class="work-card__tags"><span>Design</span><span>Tool</span></span></span>
-                  <span class="work-card__desc">Individuelle macOS-Ordnericons</span>
-                </span>
-              </a>
-            </div>
-          </div>
-
-          <div class="rail-foot shell">
-            <div class="rail-progress"><span data-rail-progress></span></div>
-            <p class="rail-hint"><span aria-hidden="true">←</span> Ziehen oder scrollen <span aria-hidden="true">→</span></p>
-            <div class="rail-buttons">
-              <button type="button" class="rail-btn" data-rail-prev aria-label="Vorheriges Projekt">←</button>
-              <button type="button" class="rail-btn" data-rail-next aria-label="Nächstes Projekt">→</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="also reveal">
-          <p class="also-title">Auch gebaut</p>
-          <ul class="also-list">
-            <li><a href="https://feed.naerdev.ch" target="_blank" rel="noopener"><span>For You</span><span class="also-desc">Nachrichten, auf Leselänge gebracht</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://clip.naerdev.ch" target="_blank" rel="noopener"><span>Clip</span><span class="also-desc">Privater Clipboard, nach 24 Stunden weg</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://decode.naerdev.ch" target="_blank" rel="noopener"><span>DECODE</span><span class="also-desc">Encoding und Dateninspektion</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://devkit.naerdev.ch" target="_blank" rel="noopener"><span>DEVKIT</span><span class="also-desc">Werkzeuge für den Alltag</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://echo.naerdev.ch" target="_blank" rel="noopener"><span>ECHO</span><span class="also-desc">Ein orbitales Rätsel</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://crosscut.naerdev.ch" target="_blank" rel="noopener"><span>Crosscut</span><span class="also-desc">Schnittstellen, neu gedacht</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://games.naerdev.ch" target="_blank" rel="noopener"><span>Games</span><span class="also-desc">Kleine Spiele, direkt im Browser</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://neon-swarm.naerdev.ch" target="_blank" rel="noopener"><span>NEON SWARM</span><span class="also-desc">Arena-Survival</span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+    <section class="section section--dark" id="design">
+      <div class="design">
+        <div class="design__copy">
+          <p class="eyebrow reveal">Design</p>
+          <h2 class="design__title reveal">Das iPhone ist eine Attrappe.<br>Die Apps sind es nicht.</h2>
+          <p class="design__lead reveal">Rahmen, Kamera und Display sind HTML und CSS. Kein Video, kein WebGL, keine 3D-Bibliothek.</p>
+          <p class="design__body reveal">Deshalb bleibt die Schrift scharf, das Display reagiert und die Seite schnell. Die Rückseite lässt sich drehen.</p>
+          <ul class="design__list reveal">
+            <li><b>3D</b><span>CSS-Transforms mit Perspektive. Vorder- und Rückseite, Kamera, Rahmen und Tasten.</span></li>
+            <li><b>Scharf</b><span>Die App-Oberflächen sind echtes Markup, keine Bilder.</span></li>
+            <li><b>Ruhig</b><span>Bewegung folgt Scrollen und Zeiger. Reduced Motion schaltet sie ab.</span></li>
           </ul>
         </div>
-      </div>
-    </section>
 
-    <section class="section about" id="about">
-      <div class="shell about-grid">
-        <div class="about-left">
-          <div class="s-head reveal">
-            <span class="s-num">03</span>
-            <span class="s-label">Über</span>
-            <span class="s-meta">Zürich, Schweiz</span>
+        <div class="design__device" data-flip-device data-side="back">
+          <div class="design__glow" aria-hidden="true"></div>
+          <div class="phone phone--design" data-phone>
+            <div class="phone__rails" aria-hidden="true"><i style="--z:-4px"></i><i style="--z:-3px"></i><i style="--z:-2px"></i><i style="--z:-1px"></i><i style="--z:0px"></i><i style="--z:1px"></i><i style="--z:2px"></i><i style="--z:3px"></i><i style="--z:4px"></i></div>
+            <div class="phone__body">
+              <div class="phone__bezel">
+                <div class="phone__screen">
+                  <div class="phone__ui">
+                    <div class="ui ui--lock is-active">
+                      <div class="lock-wall" aria-hidden="true"></div>
+                      <div class="statusbar statusbar--light"><span>9:41</span><svg class="status-icons" viewBox="0 0 66 12" aria-hidden="true"><use href="#sbi"/></svg></div>
+                      <div class="lock-content">
+                        <p class="lock-date">8. Dezember</p>
+                        <p class="lock-time">9:41</p>
+                        <div class="lock-row"><span class="lock-pill"><i></i>14 Apps live</span><span class="lock-pill">Zürich</span></div>
+                        <div class="lock-notice"><span class="tile tile--naer">n<span>.</span></span><div><b>Portfolio 2026</b><span>Alle vierzehn Apps sind live.</span></div><em>jetzt</em></div>
+                      </div>
+                      <div class="lock-foot"><span class="lock-circle">◐</span><span class="lock-circle">◉</span></div>
+                    </div>
+                  </div>
+                  <div class="phone__gloss" aria-hidden="true"></div>
+                  <span class="phone__island" aria-hidden="true"></span>
+                  <span class="phone__homebar" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <div class="phone__back" aria-hidden="true">
+              <div class="phone__back-inner">
+                <div class="cam">
+                  <span class="cam__lens cam__lens--1"><i></i></span>
+                  <span class="cam__lens cam__lens--2"><i></i></span>
+                  <span class="cam__lens cam__lens--3"><i></i></span>
+                  <span class="cam__flash"></span>
+                  <span class="cam__lidar"></span>
+                </div>
+                <span class="phone__back-mark">N</span>
+                <span class="phone__back-text">NANDO ERNI · ZÜRICH · 2026</span>
+              </div>
+            </div>
+            <div class="phone__buttons" aria-hidden="true"><i class="pb pb--action"></i><i class="pb pb--up"></i><i class="pb pb--down"></i><i class="pb pb--power"></i></div>
           </div>
-
-          <h2 class="s-title reveal">Ich lerne noch. <em>Zum Glück.</em></h2>
-
-          <div class="id-card reveal" style="--d:.1s" data-tilt>
-            <div class="id-card__top">
-              <span class="id-card__name">Nando Erni</span>
-              <span class="id-card__badge">CH</span>
-            </div>
-            <div class="id-card__mark" aria-hidden="true">ne</div>
-            <dl class="id-card__rows">
-              <div><dt>Rolle</dt><dd>Developer &amp; Designer</dd></div>
-              <div><dt>Ort</dt><dd>Zürich, Schweiz</dd></div>
-              <div><dt>Zeit</dt><dd><span data-clock>—:—</span> Uhr</dd></div>
-            </dl>
-            <span class="id-card__shine" aria-hidden="true"></span>
+          <div class="segmented" role="group" aria-label="Gerät drehen">
+            <button type="button" data-side-btn="back" aria-pressed="true">Rückseite</button>
+            <button type="button" data-side-btn="front" aria-pressed="false">Vorderseite</button>
           </div>
-        </div>
-
-        <div class="about-right">
-          <p class="about-lead reveal">
-            Ich bin Nando — angehender Applikationsentwickler aus der Schweiz.
-            Ich lerne Swift und SwiftUI, baue im Web und verbringe zu viel Zeit
-            damit, Abstände um zwei Pixel zu verschieben.
-          </p>
-          <p class="reveal" style="--d:.06s">
-            Gestaltung und Code gehören für mich zusammen. Ein Layout ist erst
-            fertig, wenn es sich beim Scrollen richtig anfühlt; eine Interaktion
-            erst, wenn man sie nicht erklären muss. Deshalb baue ich die Dinge,
-            die ich entwerfe, auch selbst.
-          </p>
-          <p class="reveal" style="--d:.12s">
-            Neben dem Bildschirm: Kamera, Reisen und ein Saxofon, das mehr
-            Aufmerksamkeit verdient hätte.
-          </p>
-
-          <dl class="facts reveal" style="--d:.18s">
-            <div><dt>Werdegang</dt><dd>Applikationsentwicklung, Schweiz</dd></div>
-            <div><dt>Werkzeug</dt><dd>Swift, SwiftUI, TypeScript, Three.js</dd></div>
-            <div><dt>Nebenbei</dt><dd>Fotografie, Saxofon</dd></div>
-            <div><dt>Status</dt><dd><span class="status-dot" aria-hidden="true"></span> In Ausbildung — offen für Projekte</dd></div>
-          </dl>
+          <p class="design__caption">iPhone-Attrappe · 390 × 844 pt · CSS 3D</p>
         </div>
       </div>
     </section>
-
-    <section class="section craft" id="craft">
-      <div class="shell">
-        <div class="s-head reveal">
-          <span class="s-num">04</span>
-          <span class="s-label">Fähigkeiten</span>
-          <span class="s-meta">Was ich mitbringe</span>
+    <section class="section" id="about">
+      <div class="about">
+        <div class="about__intro">
+          <p class="eyebrow reveal">Über</p>
+          <h2 class="about__title reveal">Hinter dem Bildschirm.</h2>
+          <p class="about__lead reveal">Ich bin Nando, Applikationsentwickler in Ausbildung aus Zürich.</p>
+          <p class="about__body reveal">Ich entwerfe Interfaces und baue sie selbst: Web, iPhone, Werkzeuge. Am liebsten Dinge, die man benutzt, ohne über sie nachzudenken.</p>
+          <p class="about__body reveal">Nebenbei: Fotografie, Saxofon und Reisen.</p>
         </div>
-
-        <h2 class="s-title reveal">Vier Disziplinen, <em>ein Anspruch.</em></h2>
-
-        <ul class="craft-list">
-          <li class="craft-row reveal" style="--d:.02s">
-            <span class="craft-num">01</span>
-            <div class="craft-main">
-              <h3>Interface Design</h3>
-              <p>Typografie, Raster, Hierarchie. Gestaltung, die ohne Erklärung funktioniert — und im Detail Freude macht.</p>
-            </div>
-            <ul class="craft-tags"><li>Typografie</li><li>Layout</li><li>Design Systems</li></ul>
-            <span class="craft-arrow" aria-hidden="true">↗</span>
-          </li>
-          <li class="craft-row reveal" style="--d:.08s">
-            <span class="craft-num">02</span>
-            <div class="craft-main">
-              <h3>Frontend</h3>
-              <p>HTML, CSS, TypeScript. Schnell, sauber, ohne Ballast. Von der ersten Zeile bis zur letzten Millisekunde.</p>
-            </div>
-            <ul class="craft-tags"><li>TypeScript</li><li>Performance</li><li>A11y</li></ul>
-            <span class="craft-arrow" aria-hidden="true">↗</span>
-          </li>
-          <li class="craft-row reveal" style="--d:.14s">
-            <span class="craft-num">03</span>
-            <div class="craft-main">
-              <h3>3D &amp; Motion</h3>
-              <p>Three.js, WebGL, Scroll-Choreografie. Bewegung, die Bedeutung trägt, statt nur Aufmerksamkeit zu sammeln.</p>
-            </div>
-            <ul class="craft-tags"><li>Three.js</li><li>WebGL</li><li>Motion</li></ul>
-            <span class="craft-arrow" aria-hidden="true">↗</span>
-          </li>
-          <li class="craft-row reveal" style="--d:.2s">
-            <span class="craft-num">04</span>
-            <div class="craft-main">
-              <h3>iPhone</h3>
-              <p>Swift und SwiftUI. Apps, die sich nativ anfühlen, weil sie nativ gedacht sind.</p>
-            </div>
-            <ul class="craft-tags"><li>Swift</li><li>SwiftUI</li><li>iOS</li></ul>
-            <span class="craft-arrow" aria-hidden="true">↗</span>
-          </li>
-        </ul>
+        <dl class="specs reveal">
+          <div><dt>Rolle</dt><dd>Applikationsentwickler in Ausbildung</dd></div>
+          <div><dt>Ort</dt><dd>Zürich, Schweiz</dd></div>
+          <div><dt>Fokus</dt><dd>Web, iPhone, Interfaces</dd></div>
+          <div><dt>Werkzeuge</dt><dd>TypeScript, Swift, SwiftUI, CSS</dd></div>
+          <div><dt>Status</dt><dd><span class="status-dot" aria-hidden="true"></span>Offen für Projekte und Praktika</dd></div>
+          <div><dt>Nebenbei</dt><dd>Fotografie, Saxofon, Reisen</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="section process" id="process">
-      <div class="shell">
-        <div class="s-head reveal">
-          <span class="s-num">05</span>
-          <span class="s-label">Vorgehen</span>
-          <span class="s-meta">Vier Schritte, kein Zufall</span>
-        </div>
-
-        <h2 class="s-title reveal">Vom ersten Strich zum <em>letzten Pixel.</em></h2>
-
-        <div class="steps-grid">
-          <article class="step reveal" style="--d:.02s">
-            <span class="step-num">01</span>
-            <h3>Verstehen</h3>
-            <p>Zuhören, fragen, den Kern finden. Das Problem ist selten das, das zuerst genannt wird.</p>
-          </article>
-          <article class="step reveal" style="--d:.08s">
-            <span class="step-num">02</span>
-            <h3>Entwerfen</h3>
-            <p>Skizzen, Raster, Typografie. Erst grob, dann präzise — bis die Richtung wirklich stimmt.</p>
-          </article>
-          <article class="step reveal" style="--d:.14s">
-            <span class="step-num">03</span>
-            <h3>Bauen</h3>
-            <p>Sauberer Code, echte Inhalte, früh im Browser. Kein Prototyp für genau einen Bildschirm.</p>
-          </article>
-          <article class="step reveal" style="--d:.2s">
-            <span class="step-num">04</span>
-            <h3>Schleifen</h3>
-            <p>Detail für Detail: Abstände, Timing, Kontrast. So lange, bis es sich selbstverständlich anfühlt.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="shell">
-        <div class="s-head reveal">
-          <span class="s-num">06</span>
-          <span class="s-label">Kontakt</span>
-          <span class="s-meta">Projekte, Praktika &amp; gute Gespräche</span>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-copy">
-            <h2 class="contact-title reveal">
-              Lass uns<br>etwas <em>bauen.</em>
-            </h2>
-            <p class="contact-sub reveal" style="--d:.08s">
-              Ob Praktikum, Projekt oder ein Gespräch über Typografie:
-              Ich freue mich über jede Nachricht.
-            </p>
-            <div class="contact-actions reveal" style="--d:.14s">
-              <a class="btn btn--cream" href="mailto:nando.erni@gmx.ch">
-                <span>E-Mail schreiben</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-              <a class="btn btn--outline" href="https://github.com/NandoErniDev" target="_blank" rel="noopener" data-magnetic>GitHub ↗</a>
-              <a class="btn btn--outline" href="https://naerdev.ch" target="_blank" rel="noopener" data-magnetic>naerdev.ch ↗</a>
-            </div>
-            <p class="contact-note">Zürich, Schweiz — <span data-clock>—:—</span> Uhr</p>
-          </div>
-
-          <figure class="stage stage--orb" data-stage="orb" role="img" aria-label="3D-Objekt: ein verchromter Torusknoten, der sich langsam dreht.">
-            <canvas class="stage-canvas" aria-hidden="true"></canvas>
-            <div class="stage-fallback stage-fallback--orb" aria-hidden="true"><span class="orb"></span></div>
-            <div class="stage-ui stage-ui--top"><span>Obj. 02 / Kontakt</span><span class="stage-live"><i></i>WebGL</span></div>
-            <div class="stage-ui stage-ui--bottom"><span>Ende &amp; Anfang</span><span>ZRH</span></div>
-          </figure>
+    <section class="contact" id="contact">
+      <div class="contact__inner">
+        <p class="eyebrow reveal">Kontakt</p>
+        <h2 class="contact__title reveal">Lass uns etwas <span>bauen.</span></h2>
+        <p class="contact__lead reveal">Projekt, Praktikum oder eine Frage. Schreib einfach.</p>
+        <a class="contact__mail reveal" href="mailto:nando.erni@gmx.ch">nando.erni@gmx.ch <span aria-hidden="true">↗</span></a>
+        <div class="contact__meta reveal">
+          <a href="https://github.com/NandoErniDev" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://naerdev.ch" target="_blank" rel="noopener">naerdev.ch ↗</a>
+          <span>Zürich — <span data-clock>—:—</span> Uhr</span>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="shell footer-top">
-      <p class="footer-kicker">Bereit für das <em>Nächste.</em></p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#work">Arbeit</a>
-        <a href="#about">Über</a>
-        <a href="#craft">Fähigkeiten</a>
-        <a href="#contact">Kontakt</a>
-        <a href="mailto:nando.erni@gmx.ch">E-Mail</a>
-      </nav>
-      <div class="footer-meta">
-        <span>© 2026</span>
-        <span>Zürich, CH</span>
-        <a href="#top">Nach oben ↑</a>
+    <div class="footer__inner">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h3>Apps</h3>
+          <ul>
+            <li><a href="https://f1.naerdev.ch" target="_blank" rel="noopener">APEX GP</a></li>
+            <li><a href="https://lens.naerdev.ch" target="_blank" rel="noopener">LENS</a></li>
+            <li><a href="https://scope.naerdev.ch" target="_blank" rel="noopener">SCOPE</a></li>
+            <li><a href="https://request.naerdev.ch" target="_blank" rel="noopener">REQUEST</a></li>
+            <li><a href="https://schema.naerdev.ch" target="_blank" rel="noopener">SCHEMA</a></li>
+            <li><a href="https://folders.naerdev.ch" target="_blank" rel="noopener">Folder Studio</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Mehr Apps</h3>
+          <ul>
+            <li><a href="https://feed.naerdev.ch" target="_blank" rel="noopener">For You</a></li>
+            <li><a href="https://clip.naerdev.ch" target="_blank" rel="noopener">Clip</a></li>
+            <li><a href="https://decode.naerdev.ch" target="_blank" rel="noopener">DECODE</a></li>
+            <li><a href="https://devkit.naerdev.ch" target="_blank" rel="noopener">DEVKIT</a></li>
+            <li><a href="https://echo.naerdev.ch" target="_blank" rel="noopener">ECHO</a></li>
+            <li><a href="https://crosscut.naerdev.ch" target="_blank" rel="noopener">Crosscut</a></li>
+            <li><a href="https://games.naerdev.ch" target="_blank" rel="noopener">Games</a></li>
+            <li><a href="https://neon-swarm.naerdev.ch" target="_blank" rel="noopener">NEON SWARM</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Seite</h3>
+          <ul>
+            <li><a href="#top">Übersicht</a></li>
+            <li><a href="#apps">Apps im Detail</a></li>
+            <li><a href="#alle-apps">Alle Apps</a></li>
+            <li><a href="#design">Design</a></li>
+            <li><a href="#about">Über</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Kontakt</h3>
+          <ul>
+            <li><a href="mailto:nando.erni@gmx.ch">E-Mail</a></li>
+            <li><a href="https://github.com/NandoErniDev" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://naerdev.ch" target="_blank" rel="noopener">naerdev.ch</a></li>
+            <li><a href="#top">Nach oben</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="footer-word" aria-hidden="true">Nando Erni</div>
-    <div class="footer-bottom shell">
-      <span>Design &amp; Code</span>
-      <span>47.3769° N — 8.5417° O</span>
-      <span>Gebaut mit Three.js</span>
+      <p class="footer__note">iPhone ist eine Marke von Apple Inc. Diese Seite steht in keiner Verbindung zu Apple. Alle Apps sind eigene Projekte und live.</p>
+      <div class="footer__bottom">
+        <span>© 2026 Nando Erni</span>
+        <span>Zürich, Schweiz</span>
+        <span>Gebaut mit HTML, CSS und JavaScript</span>
+      </div>
     </div>
   </footer>
 </body>

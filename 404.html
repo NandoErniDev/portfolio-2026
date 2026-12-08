@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#ece7dc">
+  <meta name="theme-color" content="#fbfbfd">
   <title>Seite nicht gefunden — Nando Erni</title>
   <style>
     @font-face {
@@ -14,103 +14,95 @@
       font-style: normal;
       font-display: swap;
     }
-    @font-face {
-      font-family: 'Instrument Serif';
-      src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
-      font-weight: 400;
-      font-style: italic;
-      font-display: swap;
-    }
-    :root {
-      --paper: #ece7dc;
-      --ink: #121110;
-      --dim: #746e63;
-      --line: rgba(18, 17, 16, 0.16);
-      --accent: #ff4a1c;
-    }
+    :root { --bg: #fbfbfd; --ink: #1d1d1f; --muted: #6e6e73; --accent: #cf3608; --line: rgba(0,0,0,.12); }
     * { box-sizing: border-box; }
-    html { background: var(--paper); }
+    html { background: var(--bg); }
     body {
       margin: 0;
       min-height: 100svh;
       display: grid;
       place-items: center;
       padding: 28px;
-      background:
-        radial-gradient(50% 45% at 82% 12%, rgba(255, 74, 28, 0.08), transparent 70%),
-        var(--paper);
+      background: radial-gradient(52% 46% at 84% 8%, rgba(255,74,28,.07), transparent 70%), var(--bg);
       color: var(--ink);
       font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    main { width: min(660px, 100%); }
+    main { width: min(680px, 100%); }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 8px;
       color: var(--ink);
       text-decoration: none;
       font-size: 12px;
-      letter-spacing: 0.02em;
-    }
-    .brand i {
-      width: 30px; height: 30px;
-      display: grid;
-      place-items: center;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-      font-style: normal;
-      font-size: 12px;
       font-weight: 600;
     }
-    .num {
-      margin: 70px 0 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      color: var(--accent);
+    .brand i {
+      width: 18px; height: 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      background: linear-gradient(145deg, #3a3a3c, #000);
+      color: #fff;
+      font-style: normal;
+      font-size: 11px;
+    }
+    .code {
+      margin: 76px 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
       text-transform: uppercase;
+      color: var(--accent);
     }
     h1 {
-      margin: 0 0 24px;
-      font-size: clamp(3rem, 9vw, 5.6rem);
-      line-height: 0.88;
-      letter-spacing: -0.06em;
-      font-weight: 500;
+      margin: 0 0 20px;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -.05em;
+      font-weight: 600;
     }
-    h1 em { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -0.02em; }
     p {
-      max-width: 42ch;
-      margin: 0 0 34px;
-      color: var(--dim);
-      font-size: 15px;
-      line-height: 1.65;
+      max-width: 40ch;
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -.02em;
     }
     .back {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      height: 50px;
-      padding: 0 22px;
-      border-radius: 999px;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 99px;
       background: var(--ink);
-      color: var(--paper);
+      color: #fff;
       text-decoration: none;
-      font-size: 13px;
-      transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background .25s;
     }
-    .back:hover { background: var(--accent); color: var(--ink); }
-    .back span { font-size: 12px; }
-    @media (prefers-reduced-motion: reduce) { .back { transition: none; } }
+    .back:hover { background: var(--accent); }
+    .foot {
+      margin-top: 52px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <main>
-    <a class="brand" href="/"><i>N</i>Nando Erni — Design &amp; Code</a>
-    <p class="num">404 / Nicht gefunden</p>
-    <h1>Diese Seite<br>gibt es <em>nicht.</em></h1>
-    <p>Vielleicht wurde sie verschoben. Die Arbeiten, die Fähigkeiten und der Kontakt sind alle noch da — einen Klick entfernt.</p>
-    <a class="back" href="/">Zur Startseite <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="/"><i>N</i>Nando Erni</a>
+    <p class="code">Fehler 404</p>
+    <h1>Diese Seite gibt es nicht.</h1>
+    <p>Vielleicht wurde sie verschoben. Die vierzehn Apps, das Design und der Kontakt sind alle noch da.</p>
+    <a class="back" href="/">Zur Startseite <span aria-hidden="true">›</span></a>
+    <p class="foot">Zürich, Schweiz — portfolio.naerdev.ch</p>
   </main>
 </body>
 </html>
