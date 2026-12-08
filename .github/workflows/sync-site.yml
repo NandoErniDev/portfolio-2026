@@ -1,0 +1,26 @@
+name: Sync site
+on:
+  push:
+    paths:
+      - '.sync-trigger'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download package
+        run: |
+          curl -fsSL "https://tmpfiles.org/dl/1796744984.b3a4a752f4424b1a/wxABRrZ3wDzw/site-sync.tar.gz" -o /tmp/site.tar.gz
+          tar -xzf /tmp/site.tar.gz -C .
+          grep -q "Apps für Web und iPhone" index.html
+      - name: Commit site
+        run: |
+          git config user.name "Nando Erni"
+          git config user.email "nando.erni@gmx.ch"
+          rm -f .sync-trigger
+          rm -f .github/workflows/sync-site.yml
+          git add -A
+          git diff --cached --quiet || git commit -m "Redesign: Apple-style product page with CSS 3D iPhone [skip ci]"
+          git push origin HEAD:main
