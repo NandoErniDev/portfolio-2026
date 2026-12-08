@@ -1,7 +1,9 @@
+import { mobileQuery } from './media.js';
+import { getScene, startScene } from './scene-loader.js';
+
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-const mobileQuery = window.matchMedia('(max-width: 900px), (pointer: coarse)');
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -43,28 +45,6 @@ requestAnimationFrame(() => window.setTimeout(revealPage, 420));
    WebGL
    -------------------------------------------------------------------------- */
 const canvas = document.getElementById('gl');
-let scene = null;
-
-// Build the 3D after the hero copy has painted. Importing Three.js and
-// createScene() are main-thread work; starting them at page load pushed the
-// hero reveal (and the LCP) out to three seconds on a cold load. The avatar
-// itself is created once the scene is on screen.
-function startScene() {
-  import('./scene.js')
-    .then(({ createScene }) => {
-      try {
-        scene = createScene(canvas);
-      } catch (error) {
-        console.warn('Scene failed:', error);
-      }
-      if (!scene) html.classList.add('no-webgl');
-    })
-    .catch((error) => {
-      console.warn('Scene module failed:', error);
-      html.classList.add('no-webgl');
-    });
-}
-
 window.setTimeout(startScene, 1200);
 
 /* --------------------------------------------------------------------------
@@ -156,7 +136,7 @@ function queueMeasure() {
 measure();
 window.addEventListener('resize', () => {
   measure();
-  scene?.resize();
+  getScene()?.resize();
 });
 window.addEventListener('load', queueMeasure);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueMeasure).catch(() => {});
@@ -483,10 +463,11 @@ function frame(now) {
     canvas.style.opacity = canvasOpacity.toFixed(3);
   }
 
-  if (scene) {
+  const activeScene = getScene();
+  if (activeScene) {
     pointer.x = (pointerX / Math.max(1, window.innerWidth)) * 2 - 1;
     pointer.y = -((pointerY / Math.max(1, window.innerHeight)) * 2 - 1);
-    scene.render(now / 1000, progress, pointer, delta, reduceMotion.matches, canvasOpacity > 0.02, scrollVelocity);
+    activeScene.render(now / 1000, progress, pointer, delta, reduceMotion.matches, canvasOpacity > 0.02, scrollVelocity);
   }
 
   if (cursor && cursorState.enabled) {

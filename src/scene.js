@@ -1,5 +1,6 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { createAvatar } from './avatar.js';
+import { mobileQuery } from './media.js';
 
 /* --------------------------------------------------------------------------
    Studio environment — a small HDR equirectangular map built by hand,
@@ -139,7 +140,6 @@ export function createScene(canvas) {
     return null;
   }
 
-  const mobileQuery = window.matchMedia('(max-width: 900px), (pointer: coarse)');
   const mobileBuild = mobileQuery.matches;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
@@ -184,7 +184,7 @@ export function createScene(canvas) {
     avatarHolder.add(avatar.group);
   }
 
-  window.setTimeout(attachAvatar, 900);
+  window.setTimeout(attachAvatar, 650);
 
   const key = new THREE.DirectionalLight(0xfff2df, 1.8);
   key.position.set(3.4, 4.2, 4.6);
@@ -200,7 +200,7 @@ export function createScene(canvas) {
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.2));
 
-  const particleCount = mobileBuild ? 260 : 620;
+  const particleCount = mobileBuild ? 180 : 420;
   const positions = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
     positions[i * 3] = (Math.random() - 0.5) * 17;
@@ -245,7 +245,9 @@ export function createScene(canvas) {
   function resize() {
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.8 : 2);
+    // Capping the pixel ratio keeps the avatar smooth on retina laptops; 2x
+    // already costs four times the fill rate for a 300 px head.
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
@@ -302,10 +304,13 @@ export function createScene(canvas) {
 
     if (avatar) {
       if (avatarAttachedAt === null) avatarAttachedAt = time;
-      const reveal = reduced ? 1 : Math.min(1, (time - avatarAttachedAt) / 0.8);
+      const reveal = reduced ? 1 : Math.min(1, (time - avatarAttachedAt) / 0.28);
       avatar.group.scale.setScalar(Math.max(0.001, smoothstep(reveal)));
+      // Cap the total yaw: the shell has no finished back, so the bust turns
+      // to a strong three-quarter view and back instead of exposing it.
+      const yaw = spinOffset * heroWeight + heroTurn + pageYaw + idleYaw + pointerSmooth.x * 0.34 * motion;
       avatar.setOrientation(
-        spinOffset * heroWeight + heroTurn + pageYaw + idleYaw + pointerSmooth.x * 0.34 * motion,
+        clamp(yaw, -0.85, 0.85),
         pointerSmooth.y * 0.16 * motion + Math.sin(time * 0.37) * 0.02 * motion,
         Math.sin(time * 0.31) * 0.04 * motion
       );

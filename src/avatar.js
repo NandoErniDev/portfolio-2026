@@ -65,29 +65,34 @@ function makeIrisTexture() {
   const ctx = canvas.getContext('2d');
   const c = size / 2;
 
-  const iris = ctx.createRadialGradient(c, c, size * 0.05, c, c, size * 0.44);
+  // The iris is mapped onto the front of a small sphere; the sphere's +Z
+  // point sits at u .25, v .5, so the disc is painted there rather than in
+  // the middle of the canvas.
+  const cx = size * 0.25;
+  const cy = size * 0.5;
+  const iris = ctx.createRadialGradient(cx, cy, size * 0.05, cx, cy, size * 0.44);
   iris.addColorStop(0, '#8a5a3a');
   iris.addColorStop(0.55, '#4a2d1e');
   iris.addColorStop(0.9, '#2a1810');
   iris.addColorStop(1, 'rgba(42,24,16,0)');
   ctx.fillStyle = iris;
   ctx.beginPath();
-  ctx.arc(c, c, size * 0.44, 0, Math.PI * 2);
+  ctx.arc(cx, cy, size * 0.44, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#0d0806';
   ctx.beginPath();
-  ctx.arc(c, c, size * 0.2, 0, Math.PI * 2);
+  ctx.arc(cx, cy, size * 0.2, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = 'rgba(255,255,255,0.95)';
   ctx.beginPath();
-  ctx.arc(size * 0.4, size * 0.38, size * 0.06, 0, Math.PI * 2);
+  ctx.arc(cx - size * 0.1, cy - size * 0.12, size * 0.06, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = 'rgba(255,255,255,0.65)';
   ctx.beginPath();
-  ctx.arc(size * 0.58, size * 0.6, size * 0.026, 0, Math.PI * 2);
+  ctx.arc(cx + size * 0.08, cy + size * 0.1, size * 0.026, 0, Math.PI * 2);
   ctx.fill();
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -180,7 +185,10 @@ export function createAvatar() {
     metalness: 0.01,
     bumpMap: makeHairBump(),
     bumpScale: 0.05,
-    envMapIntensity: 0.55
+    envMapIntensity: 0.55,
+    // The shell is a single open cut; drawing both sides stops the exposed
+    // nape edge from showing the background through the hair.
+    side: THREE.DoubleSide
   });
 
   const shirt = new THREE.MeshStandardMaterial({
@@ -198,7 +206,7 @@ export function createAvatar() {
   });
 
   const irisTexture = makeIrisTexture();
-  const irisGeometry = new THREE.CircleGeometry(0.112, 32);
+  const irisGeometry = new THREE.SphereGeometry(0.125, 24, 16);
   const irisMaterial = new THREE.MeshBasicMaterial({
     map: irisTexture,
     transparent: true,
@@ -265,7 +273,8 @@ export function createAvatar() {
     irisPivots.push(irisPivot);
 
     const iris = new THREE.Mesh(irisGeometry, irisMaterial);
-    iris.position.z = 0.138;
+    iris.scale.z = 0.38;
+    iris.position.z = 0.118;
     irisPivot.add(iris);
   });
 
