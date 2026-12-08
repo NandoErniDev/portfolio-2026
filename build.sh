@@ -17,6 +17,7 @@ sed -i "s|'\./scene.js'|'./scene.js?v=$VERSION'|g" dist/src/main.js
 sed -i "s|'\./avatar.js'|'./avatar.js?v=$VERSION'|g" dist/src/scene.js
 sed -i "s|'\./media.js'|'./media.js?v=$VERSION'|g" dist/src/main.js dist/src/scene.js
 sed -i "s|'\./scene-loader.js'|'./scene-loader.js?v=$VERSION'|g" dist/src/main.js
+sed -i "s|'\./scene.js'|'./scene.js?v=$VERSION'|g" dist/src/scene-loader.js
 sed -i "s|'\.\./vendor/three.module.min.js'|'../vendor/three.module.min.js?v=$VERSION'|g" dist/src/scene.js dist/src/avatar.js
 sed -i "s|/fonts/inter-tight-latin.woff2|/fonts/inter-tight-latin.woff2?v=$VERSION|g" dist/styles.css dist/index.html dist/404.html
 sed -i "s|/fonts/instrument-serif-italic-latin.woff2|/fonts/instrument-serif-italic-latin.woff2?v=$VERSION|g" dist/styles.css dist/index.html dist/404.html
