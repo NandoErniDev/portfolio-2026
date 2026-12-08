@@ -1,14 +1,10 @@
-import { mobileQuery } from './media.js';
-import { getScene, startScene } from './scene-loader.js';
-
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const lerp = (a, b, t) => a + (b - a) * t;
 
 /* --------------------------------------------------------------------------
-   Ready state (loader out, hero entrance in)
+   Ready state
    -------------------------------------------------------------------------- */
 let readyDone = false;
 function revealPage() {
@@ -16,7 +12,8 @@ function revealPage() {
   readyDone = true;
   html.classList.add('is-ready');
 }
-requestAnimationFrame(() => window.setTimeout(revealPage, 420));
+requestAnimationFrame(() => window.setTimeout(revealPage, 450));
+window.addEventListener('load', () => window.setTimeout(revealPage, 80), { once: true });
 
 /* --------------------------------------------------------------------------
    Clock — Europe/Zurich
@@ -42,131 +39,45 @@ requestAnimationFrame(() => window.setTimeout(revealPage, 420));
 })();
 
 /* --------------------------------------------------------------------------
-   WebGL
-   -------------------------------------------------------------------------- */
-const canvas = document.getElementById('gl');
-window.setTimeout(startScene, 1200);
-
-/* --------------------------------------------------------------------------
-   Statement words
-   -------------------------------------------------------------------------- */
-function splitWords(root) {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const textNodes = [];
-  while (walker.nextNode()) textNodes.push(walker.currentNode);
-
-  textNodes.forEach((node) => {
-    const fragment = document.createDocumentFragment();
-    node.textContent.split(/(\s+)/).forEach((part) => {
-      if (!part) return;
-      if (/^\s+$/.test(part)) {
-        fragment.appendChild(document.createTextNode(part));
-      } else {
-        const span = document.createElement('span');
-        span.className = 'w';
-        span.textContent = part;
-        fragment.appendChild(span);
-      }
-    });
-    node.parentNode.replaceChild(fragment, node);
-  });
-
-  return Array.from(root.querySelectorAll('.w'));
-}
-
-const statement = document.querySelector('[data-words]');
-const words = statement ? splitWords(statement) : [];
-if (reduceMotion.matches) {
-  words.forEach((word) => { word.style.opacity = '1'; });
-}
-
-/* --------------------------------------------------------------------------
-   Elements, measurements
+   Scroll state: nav colour, progress bar
    -------------------------------------------------------------------------- */
 const nav = document.getElementById('nav');
 const progressBar = document.querySelector('.progress span');
-const heroCopy = document.querySelector('.hero-copy');
-const resetHeroCopy = () => {
-  if (!heroCopy || !reduceMotion.matches) return;
-  heroCopy.style.transform = '';
-  heroCopy.style.opacity = '';
-};
-reduceMotion.addEventListener('change', resetHeroCopy);
-resetHeroCopy();
-const steps = document.querySelector('[data-steps]');
-const stepsFill = steps ? steps.querySelector('.steps-fill') : null;
 const contactSection = document.getElementById('contact');
-
-const layout = {
-  vh: window.innerHeight,
-  maxScroll: 1,
-  statementTop: 0,
-  statementHeight: 0,
-  stepsTop: 0,
-  stepsHeight: 0,
-  contactTop: 0
-};
-
-let measureQueued = false;
-function measure() {
-  measureQueued = false;
-  layout.vh = window.innerHeight;
-  layout.maxScroll = Math.max(1, document.documentElement.scrollHeight - layout.vh);
-
-  if (statement) {
-    const rect = statement.getBoundingClientRect();
-    layout.statementTop = rect.top + window.scrollY;
-    layout.statementHeight = rect.height;
-  }
-  if (steps) {
-    const rect = steps.getBoundingClientRect();
-    layout.stepsTop = rect.top + window.scrollY;
-    layout.stepsHeight = steps.offsetHeight;
-  }
-  if (contactSection) {
-    layout.contactTop = contactSection.getBoundingClientRect().top + window.scrollY;
-  }
-}
-function queueMeasure() {
-  if (measureQueued) return;
-  measureQueued = true;
-  requestAnimationFrame(measure);
-}
-
-measure();
-window.addEventListener('resize', () => {
-  measure();
-  getScene()?.resize();
-});
-window.addEventListener('load', queueMeasure);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueMeasure).catch(() => {});
-if ('ResizeObserver' in window) new ResizeObserver(queueMeasure).observe(document.body);
-
-/* --------------------------------------------------------------------------
-   Reveals
-   -------------------------------------------------------------------------- */
-const revealables = document.querySelectorAll('.reveal, .project-wrap');
-if ('IntersectionObserver' in window && !reduceMotion.matches) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-in');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -9% 0px', threshold: 0.1 });
-
-  revealables.forEach((element) => observer.observe(element));
-} else {
-  revealables.forEach((element) => element.classList.add('is-in'));
-}
-
-/* --------------------------------------------------------------------------
-   Nav state + active section
-   -------------------------------------------------------------------------- */
 const navLinks = Array.from(document.querySelectorAll('.nav-menu a'));
-const sections = Array.from(document.querySelectorAll('main section[id]'));
+let navIsDark = false;
+let scrollQueued = false;
 
+function onScroll() {
+  scrollQueued = false;
+  const y = window.scrollY;
+  nav?.classList.toggle('is-scrolled', y > 8);
+
+  if (contactSection) {
+    const dark = contactSection.getBoundingClientRect().top <= 92;
+    if (dark !== navIsDark) {
+      navIsDark = dark;
+      nav?.classList.toggle('is-dark', dark);
+    }
+  }
+
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  if (progressBar) progressBar.style.transform = `scaleX(${clamp(y / max, 0, 1).toFixed(4)})`;
+  updateStatement();
+}
+
+function queueScroll() {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(onScroll);
+}
+
+window.addEventListener('scroll', queueScroll, { passive: true });
+
+/* --------------------------------------------------------------------------
+   Active section
+   -------------------------------------------------------------------------- */
+const sections = Array.from(document.querySelectorAll('main section[id]'));
 if ('IntersectionObserver' in window) {
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -178,7 +89,355 @@ if ('IntersectionObserver' in window) {
       });
     });
   }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+
   sections.forEach((section) => sectionObserver.observe(section));
+}
+
+/* --------------------------------------------------------------------------
+   Reveals
+   -------------------------------------------------------------------------- */
+const revealables = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
+
+  revealables.forEach((element) => observer.observe(element));
+} else {
+  revealables.forEach((element) => element.classList.add('is-in'));
+}
+
+/* --------------------------------------------------------------------------
+   Statement: word-by-word reveal on scroll
+   -------------------------------------------------------------------------- */
+const statement = document.querySelector('[data-words]');
+let statementWords = [];
+
+function splitStatement(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach((node) => {
+    const parts = node.textContent.split(/(\s+)/);
+    if (!parts.some((part) => part.trim())) return;
+
+    const fragment = document.createDocumentFragment();
+    parts.forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) {
+        fragment.appendChild(document.createTextNode(part));
+      } else {
+        const span = document.createElement('span');
+        span.className = 'word';
+        span.textContent = part;
+        fragment.appendChild(span);
+      }
+    });
+    node.parentNode.replaceChild(fragment, node);
+  });
+
+  statementWords = Array.from(root.querySelectorAll('.word'));
+}
+
+function updateStatement() {
+  if (!statement || !statementWords.length || reduceMotion.matches) return;
+  const rect = statement.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const start = vh * 0.86;
+  const end = -rect.height * 0.2;
+  const progress = clamp((start - rect.top) / Math.max(1, start - end), 0, 1);
+  const front = progress * (statementWords.length + 3) - 1;
+
+  statementWords.forEach((word, index) => {
+    word.style.opacity = index < front ? '1' : '0.16';
+  });
+}
+
+if (statement) {
+  splitStatement(statement);
+  updateStatement();
+}
+
+/* --------------------------------------------------------------------------
+   Work rail: 3D perspective, drag, buttons
+   -------------------------------------------------------------------------- */
+const rail = document.querySelector('[data-rail]');
+const railProgress = document.querySelector('[data-rail-progress]');
+const railPrev = document.querySelector('[data-rail-prev]');
+const railNext = document.querySelector('[data-rail-next]');
+const railCards = rail ? Array.from(rail.querySelectorAll('.work-card')) : [];
+let railQueued = false;
+let railDragging = false;
+let railMoved = 0;
+let suppressRailClick = false;
+let momentumFrame = 0;
+
+function layoutRail() {
+  railQueued = false;
+  if (!rail || !railCards.length) return;
+
+  const width = rail.clientWidth || 1;
+  const center = width / 2;
+  railCards.forEach((card) => {
+    const cardCenter = card.offsetLeft + card.offsetWidth / 2 - rail.scrollLeft;
+    const norm = clamp((cardCenter - center) / (width * 0.62), -1, 1);
+    card.style.setProperty('--ry', `${(norm * 9).toFixed(2)}deg`);
+    card.style.setProperty('--tz', `${(-Math.abs(norm) * 44).toFixed(1)}px`);
+    card.style.setProperty('--sc', (1 - Math.abs(norm) * 0.032).toFixed(3));
+  });
+
+  const max = Math.max(0, rail.scrollWidth - width);
+  if (railProgress) {
+    const fraction = max ? clamp(rail.scrollLeft / max, 0, 1) : 1;
+    railProgress.style.transform = `scaleX(${(0.08 + fraction * 0.92).toFixed(4)})`;
+  }
+}
+
+function queueRail() {
+  if (railQueued) return;
+  railQueued = true;
+  requestAnimationFrame(layoutRail);
+}
+
+if (rail) {
+  rail.addEventListener('scroll', queueRail, { passive: true });
+  window.addEventListener('resize', queueRail);
+
+  const cardStep = () => {
+    const card = railCards[0];
+    return card ? card.offsetWidth + 20 : 360;
+  };
+
+  const stopMomentum = () => {
+    if (momentumFrame) cancelAnimationFrame(momentumFrame);
+    momentumFrame = 0;
+  };
+
+  const scrollRail = (direction) => {
+    stopMomentum();
+    rail.scrollBy({ left: direction * cardStep(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  };
+
+  railPrev?.addEventListener('click', () => scrollRail(-1));
+  railNext?.addEventListener('click', () => scrollRail(1));
+
+  rail.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      scrollRail(1);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      scrollRail(-1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      stopMomentum();
+      rail.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      stopMomentum();
+      rail.scrollTo({ left: rail.scrollWidth, behavior: 'smooth' });
+    }
+  });
+
+  rail.addEventListener('pointerdown', (event) => {
+    if (!finePointer.matches || event.button !== 0) return;
+    stopMomentum();
+    railDragging = true;
+    railMoved = 0;
+    suppressRailClick = false;
+    const startX = event.clientX;
+    const startScroll = rail.scrollLeft;
+    let lastX = event.clientX;
+    let lastTime = performance.now();
+    let velocity = 0;
+
+    rail.classList.add('is-dragging');
+    rail.setPointerCapture?.(event.pointerId);
+
+    const move = (moveEvent) => {
+      if (!railDragging) return;
+      const dx = moveEvent.clientX - startX;
+      railMoved = Math.max(railMoved, Math.abs(dx));
+      rail.scrollLeft = startScroll - dx;
+      const now = performance.now();
+      velocity = (moveEvent.clientX - lastX) / Math.max(1, now - lastTime);
+      lastX = moveEvent.clientX;
+      lastTime = now;
+    };
+
+    const up = () => {
+      if (!railDragging) return;
+      railDragging = false;
+      rail.classList.remove('is-dragging');
+      rail.removeEventListener('pointermove', move);
+      rail.removeEventListener('pointerup', up);
+      rail.removeEventListener('pointercancel', up);
+      if (railMoved > 8) suppressRailClick = true;
+
+      let v = clamp(velocity, -3, 3);
+      if (Math.abs(v) > 0.05) {
+        const step = () => {
+          v *= 0.94;
+          if (Math.abs(v) < 0.04) return;
+          rail.scrollLeft -= v * 16;
+          momentumFrame = requestAnimationFrame(step);
+        };
+        momentumFrame = requestAnimationFrame(step);
+      }
+    };
+
+    rail.addEventListener('pointermove', move);
+    rail.addEventListener('pointerup', up);
+    rail.addEventListener('pointercancel', up);
+  });
+
+  rail.addEventListener('click', (event) => {
+    if (!suppressRailClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressRailClick = false;
+  }, true);
+}
+
+window.addEventListener('load', queueRail, { once: true });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueRail).catch(() => {});
+layoutRail();
+
+if (rail && finePointer.matches && !reduceMotion.matches) {
+  railCards.forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / Math.max(1, rect.width);
+      const y = (event.clientY - rect.top) / Math.max(1, rect.height);
+      card.style.setProperty('--hy', `${((x - 0.5) * 5).toFixed(2)}deg`);
+      card.style.setProperty('--hx', `${((0.5 - y) * 4).toFixed(2)}deg`);
+      card.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--hy', '0deg');
+      card.style.setProperty('--hx', '0deg');
+      card.style.setProperty('--gx', '50%');
+      card.style.setProperty('--gy', '50%');
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Pointer tilt (stages, ID card)
+   -------------------------------------------------------------------------- */
+function attachStageTilt(element, max = 4) {
+  if (!element || !finePointer.matches || reduceMotion.matches) return;
+  element.addEventListener('pointermove', (event) => {
+    const rect = element.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    const y = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    element.style.setProperty('--tilt-y', `${(x * max).toFixed(2)}deg`);
+    element.style.setProperty('--tilt-x', `${(-y * max).toFixed(2)}deg`);
+  });
+  element.addEventListener('pointerleave', () => {
+    element.style.setProperty('--tilt-y', '0deg');
+    element.style.setProperty('--tilt-x', '0deg');
+  });
+}
+
+const monogramStage = document.querySelector('[data-stage="monogram"]');
+attachStageTilt(monogramStage, 3.5);
+
+const idCard = document.querySelector('[data-tilt]');
+if (idCard && finePointer.matches && !reduceMotion.matches) {
+  idCard.addEventListener('pointermove', (event) => {
+    const rect = idCard.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / Math.max(1, rect.width);
+    const y = (event.clientY - rect.top) / Math.max(1, rect.height);
+    idCard.style.setProperty('--ry', `${((x - 0.5) * 10).toFixed(2)}deg`);
+    idCard.style.setProperty('--rx', `${((0.5 - y) * 8).toFixed(2)}deg`);
+    idCard.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+    idCard.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+  });
+  idCard.addEventListener('pointerleave', () => {
+    idCard.style.setProperty('--ry', '0deg');
+    idCard.style.setProperty('--rx', '0deg');
+    idCard.style.setProperty('--mx', '50%');
+    idCard.style.setProperty('--my', '50%');
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Magnetic buttons
+   -------------------------------------------------------------------------- */
+if (finePointer.matches && !reduceMotion.matches) {
+  document.querySelectorAll('[data-magnetic]').forEach((element) => {
+    element.addEventListener('pointermove', (event) => {
+      const rect = element.getBoundingClientRect();
+      const x = event.clientX - (rect.left + rect.width / 2);
+      const y = event.clientY - (rect.top + rect.height / 2);
+      element.style.transform = `translate(${clamp(x * 0.14, -6, 6).toFixed(2)}px, ${clamp(y * 0.22, -5, 5).toFixed(2)}px)`;
+    });
+    element.addEventListener('pointerleave', () => {
+      element.style.transform = '';
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Custom cursor
+   -------------------------------------------------------------------------- */
+const cursor = document.querySelector('.cursor');
+if (cursor && finePointer.matches && !reduceMotion.matches) {
+  const dot = cursor.querySelector('.cursor-dot');
+  const ring = cursor.querySelector('.cursor-ring');
+  const label = cursor.querySelector('.cursor-label');
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let ringX = targetX;
+  let ringY = targetY;
+  let labelX = targetX;
+  let labelY = targetY;
+
+  const draw = () => {
+    ringX += (targetX - ringX) * 0.16;
+    ringY += (targetY - ringY) * 0.16;
+    labelX += (targetX - labelX) * 0.22;
+    labelY += (targetY - labelY) * 0.22;
+    dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+    label.style.transform = `translate3d(${labelX + 22}px, ${labelY + 18}px, 0)`;
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+
+  window.addEventListener('pointermove', (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+  }, { passive: true });
+
+  document.addEventListener('pointerover', (event) => {
+    const trigger = event.target.closest?.('[data-cursor], a, button');
+    if (!trigger) {
+      cursor.classList.remove('is-view', 'is-link');
+      return;
+    }
+    const custom = trigger.closest('[data-cursor]');
+    if (custom) {
+      cursor.classList.add('is-view');
+      cursor.classList.remove('is-link');
+      label.textContent = custom.getAttribute('data-cursor-label') || 'Ansehen';
+    } else {
+      cursor.classList.remove('is-view');
+      cursor.classList.add('is-link');
+    }
+  });
+
+  document.addEventListener('pointerout', (event) => {
+    if (event.relatedTarget) return;
+    cursor.classList.remove('is-view', 'is-link');
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -188,68 +447,57 @@ const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
 const pageMain = document.getElementById('main');
 const pageFooter = document.querySelector('.footer');
-const navBrand = nav?.querySelector('.brand');
-const navMenu = nav?.querySelector('.nav-menu');
-const navCta = nav?.querySelector('.nav-cta');
+const navBrand = document.querySelector('.brand');
+const navCta = document.querySelector('.nav-cta');
+let menuOpen = false;
 let menuReturnFocus = null;
 
 if (mobileMenu) mobileMenu.inert = true;
 
-function setMenu(open, restoreFocus = false) {
-  const isOpen = document.body.classList.contains('menu-open');
-  if (open === isOpen) return;
+function menuFocusables() {
+  return [navBrand, menuButton, ...mobileMenu.querySelectorAll('a[href], button')]
+    .filter((element) => element && !element.hasAttribute('disabled'));
+}
 
-  if (open) menuReturnFocus = document.activeElement;
+function setMenu(open, restoreFocus = false) {
+  if (!mobileMenu || !menuButton) return;
+  if (open === menuOpen) return;
+  menuOpen = open;
+
   document.body.classList.toggle('menu-open', open);
-  if (menuButton) {
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
-  }
-  if (mobileMenu) {
-    mobileMenu.setAttribute('aria-hidden', String(!open));
-    mobileMenu.inert = !open;
-  }
+  mobileMenu.setAttribute('aria-hidden', String(!open));
+  mobileMenu.inert = !open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
   if (pageMain) pageMain.inert = open;
   if (pageFooter) pageFooter.inert = open;
-  [navBrand, navMenu, navCta].forEach((el) => { if (el) el.inert = open; });
+  if (navCta) navCta.tabIndex = open ? -1 : 0;
 
   if (open) {
-    window.setTimeout(() => {
-      if (!document.body.classList.contains('menu-open')) return;
-      const first = mobileMenu?.querySelector('a[href]');
-      if (first) first.focus({ preventScroll: true });
-    }, 160);
+    menuReturnFocus = document.activeElement;
+    navBrand?.setAttribute('tabindex', '0');
+    window.setTimeout(() => mobileMenu.querySelector('a[href]')?.focus(), 120);
   } else if (restoreFocus) {
     const target = menuReturnFocus instanceof HTMLElement ? menuReturnFocus : menuButton;
-    if (target) target.focus();
+    target?.focus?.();
   }
 }
 
-menuButton?.addEventListener('click', () => {
-  setMenu(!document.body.classList.contains('menu-open'));
-});
-mobileMenu?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    setMenu(false);
-    const href = link.getAttribute('href');
-    if (!href || !href.startsWith('#')) return;
-    const target = document.querySelector(href);
-    if (!target) return;
-    target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-  });
-});
-document.addEventListener('keydown', (event) => {
-  if (!document.body.classList.contains('menu-open')) return;
+menuButton?.addEventListener('click', () => setMenu(!menuOpen));
 
+mobileMenu?.querySelectorAll('a[href]').forEach((link) => {
+  link.addEventListener('click', () => setMenu(false));
+});
+
+document.addEventListener('keydown', (event) => {
+  if (!menuOpen) return;
   if (event.key === 'Escape') {
     event.preventDefault();
     setMenu(false, true);
     return;
   }
-
-  if (event.key !== 'Tab' || !mobileMenu) return;
-  const focusables = Array.from(mobileMenu.querySelectorAll('a[href]'));
+  if (event.key !== 'Tab') return;
+  const focusables = menuFocusables();
   if (!focusables.length) return;
   const first = focusables[0];
   const last = focusables[focusables.length - 1];
@@ -261,243 +509,78 @@ document.addEventListener('keydown', (event) => {
     first.focus();
   }
 });
-window.matchMedia('(min-width: 1025px)').addEventListener('change', (event) => {
-  if (event.matches) setMenu(false);
+
+const desktopQuery = window.matchMedia('(min-width: 981px)');
+desktopQuery.addEventListener('change', (event) => {
+  if (event.matches && menuOpen) setMenu(false);
 });
 
 /* --------------------------------------------------------------------------
-   Project hover preview
+   3D stages, loaded after the hero copy has painted
    -------------------------------------------------------------------------- */
-const preview = document.querySelector('.preview');
-const previewImage = preview ? preview.querySelector('img') : null;
-const projectLinks = Array.from(document.querySelectorAll('[data-preview]'));
+let stageModule = null;
+let heroMounted = false;
+let orbMounted = false;
 
-let previewVisible = false;
-let previewX = 0;
-let previewY = 0;
-let pointerX = window.innerWidth / 2;
-let pointerY = window.innerHeight / 2;
-
-if (preview && previewImage && finePointer.matches) {
-  projectLinks.forEach((link) => {
-    link.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'touch') return;
-      const src = link.getAttribute('data-preview');
-      if (!src) return;
-      if (previewImage.getAttribute('src') !== src) previewImage.setAttribute('src', src);
-      previewVisible = true;
-      preview.classList.add('is-visible');
-      previewX = event.clientX;
-      previewY = event.clientY;
-    });
-    link.addEventListener('pointerleave', () => {
-      previewVisible = false;
-      preview.classList.remove('is-visible');
-    });
-  });
-
-  window.addEventListener('load', () => {
-    window.setTimeout(() => {
-      projectLinks.forEach((link) => {
-        const image = new Image();
-        image.src = link.getAttribute('data-preview');
-      });
-    }, 700);
-  }, { once: true });
-} else if (preview) {
-  preview.remove();
+function getStageModule() {
+  if (!stageModule) stageModule = import('./stage.js');
+  return stageModule;
 }
 
-/* --------------------------------------------------------------------------
-   Cursor + magnetic elements
-   -------------------------------------------------------------------------- */
-const cursor = document.querySelector('.cursor');
-const cursorRing = cursor ? cursor.querySelector('.cursor-ring') : null;
-const cursorDot = cursor ? cursor.querySelector('.cursor-dot') : null;
-const cursorLabel = cursor ? cursor.querySelector('.cursor-label') : null;
-
-const cursorState = {
-  enabled: finePointer.matches && !reduceMotion.matches,
-  dotX: pointerX,
-  dotY: pointerY,
-  ringX: pointerX,
-  ringY: pointerY,
-  mode: ''
-};
-
-if (cursor && cursorState.enabled) {
-  html.classList.add('has-cursor');
-
-  const setMode = (target) => {
-    if (!(target instanceof Element)) return;
-    const view = target.closest('[data-cursor="view"]');
-    const interactive = target.closest('a, button');
-    let mode = '';
-    if (view) mode = 'view';
-    else if (interactive) mode = 'hover';
-    if (mode === cursorState.mode) return;
-    cursorState.mode = mode;
-    cursor.classList.toggle('is-view', mode === 'view');
-    cursor.classList.toggle('is-hover', mode === 'hover');
-    if (cursorLabel) {
-      cursorLabel.textContent = view?.getAttribute('data-cursor-label') || 'Ansehen';
-    }
-  };
-
-  document.addEventListener('pointerover', (event) => setMode(event.target));
-  document.addEventListener('pointerdown', () => cursor.classList.add('is-pressed'));
-  document.addEventListener('pointerup', () => cursor.classList.remove('is-pressed'));
-  document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
-  document.addEventListener('mouseenter', () => { cursor.style.opacity = '1'; });
-
-  const magnetic = Array.from(document.querySelectorAll('[data-magnetic]'));
-  magnetic.forEach((element) => {
-    element.addEventListener('pointermove', (event) => {
-      const rect = element.getBoundingClientRect();
-      const x = (event.clientX - rect.left - rect.width / 2) * 0.16;
-      const y = (event.clientY - rect.top - rect.height / 2) * 0.26;
-      element.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
-    });
-    element.addEventListener('pointerleave', () => {
-      element.style.transform = '';
-    });
-  });
-} else if (cursor) {
-  cursor.remove();
+function mountStage(element, kind) {
+  if (!element) return;
+  getStageModule()
+    .then(({ mountStage: mount }) => mount(element, kind))
+    .catch((error) => console.warn('3D stage failed:', error));
 }
 
-/* --------------------------------------------------------------------------
-   ID card tilt
-   -------------------------------------------------------------------------- */
-const tiltCard = document.querySelector('[data-tilt]');
-if (tiltCard && cursorState.enabled) {
-  tiltCard.addEventListener('pointermove', (event) => {
-    const rect = tiltCard.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
-    tiltCard.style.transform = `perspective(900px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg) translateZ(0)`;
-  });
-  tiltCard.addEventListener('pointerleave', () => {
-    tiltCard.style.transform = '';
-  });
+function mountHero() {
+  if (heroMounted) return;
+  const element = document.querySelector('[data-stage="monogram"]');
+  if (!element) return;
+  heroMounted = true;
+  mountStage(element, 'monogram');
 }
 
-/* --------------------------------------------------------------------------
-   Pointer tracking
-   -------------------------------------------------------------------------- */
-window.addEventListener('pointermove', (event) => {
-  pointerX = event.clientX;
-  pointerY = event.clientY;
-}, { passive: true });
-
-/* --------------------------------------------------------------------------
-   Main loop
-   -------------------------------------------------------------------------- */
-const pointer = { x: 0, y: 0 };
-let lastTime = performance.now();
-let lastScroll = window.scrollY;
-let scrollVelocity = 0;
-let canvasOpacity = 0;
-
-function frame(now) {
-  const delta = Math.min(0.08, Math.max(0.001, (now - lastTime) / 1000));
-  lastTime = now;
-
-  const scrollY = window.scrollY;
-  const progress = clamp(scrollY / layout.maxScroll, 0, 1);
-  const rawVelocity = scrollY - lastScroll;
-  scrollVelocity = lerp(scrollVelocity, rawVelocity, 0.16);
-  lastScroll = scrollY;
-
-  nav?.classList.toggle('is-scrolled', scrollY > 24);
-  if (progressBar) progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
-
-  if (heroCopy && !reduceMotion.matches) {
-    const heroProgress = clamp(scrollY / Math.max(1, layout.vh), 0, 1.4);
-    heroCopy.style.transform = `translate3d(0, ${(heroProgress * (layout.vh < 900 ? 48 : 92)).toFixed(1)}px, 0)`;
-    heroCopy.style.opacity = String(clamp(1 - heroProgress * 1.35, 0, 1).toFixed(3));
-  }
-
-  if (statement && words.length) {
-    const top = layout.statementTop - scrollY;
-    const height = layout.statementHeight || 1;
-    const start = layout.vh * 0.84;
-    const end = -height * 0.4;
-    const local = clamp((start - top) / Math.max(1, start - end), 0, 1);
-    const total = words.length;
-
-    for (let i = 0; i < total; i++) {
-      const word = words[i];
-      const threshold = (i / total) * 0.58;
-      const t = reduceMotion.matches ? 1 : clamp((local - threshold) / 0.42, 0, 1);
-      const opacity = (0.16 + 0.84 * t).toFixed(3);
-      if (word.dataset.opacity !== opacity) {
-        word.style.opacity = opacity;
-        word.dataset.opacity = opacity;
-        word.style.transform = t >= 0.999 ? '' : `translateY(${((1 - t) * 7).toFixed(1)}px)`;
-      }
-    }
-  }
-
-  if (stepsFill && steps) {
-    const top = layout.stepsTop - scrollY;
-    const height = layout.stepsHeight || 1;
-    const t = reduceMotion.matches
-      ? 1
-      : clamp((layout.vh * 0.82 - top) / Math.max(1, height + layout.vh * 0.15), 0, 1);
-    stepsFill.style.transform = `scaleX(${t.toFixed(3)})`;
-  }
-
-  if (canvas) {
-    const narrowScreen = mobileQuery.matches;
-    const heroFade = clamp(1 - (scrollY - layout.vh * 0.08) / (layout.vh * 0.5), 0, 1);
-    let targetOpacity = narrowScreen ? Math.max(heroFade, 0.55) : heroFade;
-
-    if (!narrowScreen && layout.contactTop) {
-      const distance = layout.contactTop - scrollY;
-      const contactFade = clamp((layout.vh * 1.05 - distance) / (layout.vh * 0.45), 0, 1);
-      targetOpacity = Math.max(targetOpacity, contactFade);
-    }
-
-    canvasOpacity += (targetOpacity - canvasOpacity) * (1 - Math.exp(-7 * delta));
-    canvas.style.opacity = canvasOpacity.toFixed(3);
-  }
-
-  const activeScene = getScene();
-  if (activeScene) {
-    pointer.x = (pointerX / Math.max(1, window.innerWidth)) * 2 - 1;
-    pointer.y = -((pointerY / Math.max(1, window.innerHeight)) * 2 - 1);
-    activeScene.render(now / 1000, progress, pointer, delta, reduceMotion.matches, canvasOpacity > 0.02, scrollVelocity);
-  }
-
-  if (cursor && cursorState.enabled) {
-    cursorState.dotX = pointerX;
-    cursorState.dotY = pointerY;
-    const follow = 1 - Math.exp(-16 * delta);
-    cursorState.ringX += (pointerX - cursorState.ringX) * follow;
-    cursorState.ringY += (pointerY - cursorState.ringY) * follow;
-
-    if (cursorDot) {
-      cursorDot.style.transform = `translate(${cursorState.dotX.toFixed(2)}px, ${cursorState.dotY.toFixed(2)}px) translate(-50%, -50%)`;
-    }
-    if (cursorRing) {
-      cursorRing.style.transform = `translate(${cursorState.ringX.toFixed(2)}px, ${cursorState.ringY.toFixed(2)}px) translate(-50%, -50%)`;
-    }
-    if (cursorLabel) {
-      cursorLabel.style.transform = `translate(${cursorState.ringX.toFixed(2)}px, ${cursorState.ringY.toFixed(2)}px) translate(-50%, -50%)`;
-    }
-  }
-
-  if (preview && previewVisible) {
-    const follow = 1 - Math.exp(-14 * delta);
-    previewX += (pointerX - previewX) * follow;
-    previewY += (pointerY - previewY) * follow;
-    const tilt = clamp((pointerX - previewX) * 0.05, -5, 5);
-    const scale = 1 - Math.min(0.045, Math.abs(scrollVelocity) * 0.0025);
-    preview.style.transform = `translate3d(${previewX.toFixed(2)}px, ${previewY.toFixed(2)}px, 0) translate(-50%, -50%) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-  }
-
-  requestAnimationFrame(frame);
+function mountOrb() {
+  if (orbMounted) return;
+  const element = document.querySelector('[data-stage="orb"]');
+  if (!element) return;
+  orbMounted = true;
+  mountStage(element, 'orb');
 }
 
-requestAnimationFrame(frame);
+const orb = document.querySelector('[data-stage="orb"]');
+if (orb && 'IntersectionObserver' in window) {
+  const orbObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      mountOrb();
+      orbObserver.disconnect();
+    }
+  }, { rootMargin: '480px 0px' });
+  orbObserver.observe(orb);
+} else {
+  mountOrb();
+}
+
+function scheduleHeroStage() {
+  if (heroMounted) return;
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(mountHero, { timeout: 1500 });
+  } else {
+    window.setTimeout(mountHero, 800);
+  }
+}
+
+window.addEventListener('load', scheduleHeroStage, { once: true });
+window.setTimeout(scheduleHeroStage, 2200);
+
+/* --------------------------------------------------------------------------
+   Final scroll state + measure
+   -------------------------------------------------------------------------- */
+window.addEventListener('load', () => {
+  onScroll();
+  queueRail();
+}, { once: true });
+
+onScroll();

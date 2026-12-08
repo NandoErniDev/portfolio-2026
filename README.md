@@ -1,20 +1,36 @@
-# Nando Erni — Portfolio
+# Nando Erni — Portfolio 2026
 
-Persönliche Portfolio-Seite: Handwerk, ausgewählte Arbeiten und Kontakt.
-Statische Seite, ohne Framework, mit einer Three.js-Szene: ein Memoji-Avatar, der beim Scrollen dreht.
+Persönliche Portfolio-Seite als Materialstudie: eine helle, editoriale Seite mit
+zwei Echtzeit-3D-Bühnen — einem verchromten N-Monogramm im Hero und einem
+Torusknoten im Kontakt —, einer horizontalen 3D-Projektgalerie und ruhiger,
+präziser Typografie.
 
 **Live:** https://portfolio.naerdev.ch
 
+## Inspiration
+
+- [Oryzo by Lusion](https://www.awwwards.com/oryzo.html) — ein einziges Objekt,
+  mit echtem Material und Trägheit in Szene gesetzt; Scroll bewegt die Kamera in
+  die Tiefe statt 2D-Layer zu schieben.
+- [Lusion](https://lusion.co) — die 3D-Szene als gerahmte Bühne, DOM und
+  Typografie bleiben lesbar darüber.
+- [Bruno Simon](https://bruno-simon.com) — 3D als eigenständige Welt, mit klarer
+  Interaktion und spielerischer Direktheit.
+
 ## Stack
 
-- HTML, CSS, Vanilla JS
-- Three.js 0.180 (lokal in `vendor/`, `src/scene.js`)
-- Inter Tight und Instrument Serif, selbst gehostet in `fonts/`
-- Projektscreenshots als WebP in `shots/` (Hover-Vorschau, Mobile-Thumbnails)
+- HTML, CSS, Vanilla JS — kein Framework.
+- Three.js 0.180, lokal in `vendor/`.
+- `src/stage.js`: zwei kleine WebGL-Bühnen (Monogramm, Torusknoten) mit
+  prozeduralem Studio-Environment, PMREM, Chrome-Material, Drag-Trägheit,
+  Scroll-Rotation, IntersectionObserver-Pause und Reduced-Motion-Standbild.
+- `src/main.js`: Loader, Uhr, Navigation, Mobile-Menü, Reveals, Wort-für-Wort-
+  Statement, 3D-Projektrail (Perspektive, Drag, Tastatur, Buttons), Tilt,
+  magnetische Buttons, Custom Cursor und verzögertes Laden der 3D-Module.
+- Inter Tight und Instrument Serif, selbst gehostet in `fonts/`.
+- Projektscreenshots als WebP in `shots/`.
 
 ## Lokal
-
-Jeder statische Server funktioniert, zum Beispiel:
 
 ```bash
 python3 -m http.server 3015
@@ -31,11 +47,10 @@ der Zone-Cache keine alten Assets ausliefert.
 ## Struktur
 
 ```
-index.html      Inhalt und Semantik
-styles.css      Designsystem, Layout, Bewegung
-src/main.js     Scroll, Reveals, Menü, Cursor, Vorschau
-src/scene.js    Three.js-Szene, Licht und Scroll-Posen
-src/avatar.js   Memoji-Avatar aus Primitiven (Kopf, Gesicht, Haare, Büste)
+index.html      Inhalt, Semantik, zwei 3D-Bühnen
+styles.css      Designsystem, Layout, 3D-Rail, Bewegung
+src/main.js     Seite, Interaktion, Lazy-Load der 3D-Module
+src/stage.js    Three.js-Bühnen (Monogramm und Kontakt-Objekt)
 vendor/         Three.js 0.180, lokal und versioniert
 fonts/          Selbst gehostete WOFF2-Dateien
 shots/          Projektscreenshots (WebP)
