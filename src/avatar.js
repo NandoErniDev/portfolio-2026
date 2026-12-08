@@ -117,17 +117,17 @@ export function createAvatar() {
   const eyeSphere = new THREE.SphereGeometry(1, 32, 24);
 
   const skin = new THREE.MeshStandardMaterial({
-    color: 0xefc49f,
-    roughness: 0.52,
+    color: 0xe8b58d,
+    roughness: 0.55,
     metalness: 0,
-    envMapIntensity: 0.8
+    envMapIntensity: 0.5
   });
 
   const skinShade = new THREE.MeshStandardMaterial({
-    color: 0xe4b189,
-    roughness: 0.56,
+    color: 0xdaa47c,
+    roughness: 0.58,
     metalness: 0,
-    envMapIntensity: 0.75
+    envMapIntensity: 0.5
   });
 
   const hairMaterial = new THREE.MeshStandardMaterial({

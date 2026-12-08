@@ -184,7 +184,7 @@ export function createScene(canvas) {
     avatarHolder.add(avatar.group);
   }
 
-  window.setTimeout(attachAvatar, 900);
+  window.setTimeout(attachAvatar, 1400);
 
   const key = new THREE.DirectionalLight(0xfff2df, 1.8);
   key.position.set(3.4, 4.2, 4.6);
@@ -194,8 +194,8 @@ export function createScene(canvas) {
   fill.position.set(-3.2, 1.6, 3.4);
   scene.add(fill);
 
-  const rim = new THREE.DirectionalLight(0x9db8ff, 1.05);
-  rim.position.set(-4.2, -2.4, -3.2);
+  const rim = new THREE.DirectionalLight(0x9db8ff, 0.8);
+  rim.position.set(-4.6, 1.2, -4.2);
   scene.add(rim);
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.2));
