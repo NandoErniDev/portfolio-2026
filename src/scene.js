@@ -64,8 +64,8 @@ function buildEnvironment() {
    Scroll poses. Positions are screen fractions (0–1), scale is relative.
    -------------------------------------------------------------------------- */
 const POSES_DESKTOP = [
-  { at: 0.00, x: 0.735, y: 0.490, s: 0.64 },
-  { at: 0.13, x: 0.790, y: 0.460, s: 0.60 },
+  { at: 0.00, x: 0.735, y: 0.450, s: 0.56 },
+  { at: 0.13, x: 0.790, y: 0.440, s: 0.53 },
   { at: 0.30, x: 1.300, y: 0.420, s: 0.58 },
   { at: 0.45, x: 1.340, y: 0.520, s: 0.48 },
   { at: 0.58, x: 1.360, y: 0.500, s: 0.40 },
@@ -184,7 +184,7 @@ export function createScene(canvas) {
     avatarHolder.add(avatar.group);
   }
 
-  window.setTimeout(attachAvatar, 1400);
+  window.setTimeout(attachAvatar, 900);
 
   const key = new THREE.DirectionalLight(0xfff2df, 1.8);
   key.position.set(3.4, 4.2, 4.6);

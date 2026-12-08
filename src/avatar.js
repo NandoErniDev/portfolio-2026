@@ -23,7 +23,7 @@ function faceZ(x, y) {
 }
 
 function makeHairBump() {
-  const size = 512;
+  const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -31,14 +31,20 @@ function makeHairBump() {
   ctx.fillStyle = '#808080';
   ctx.fillRect(0, 0, size, size);
 
-  for (let i = 0; i < 520; i++) {
-    const x = Math.random() * size;
-    const y = Math.random() * size;
-    const length = 18 + Math.random() * 54;
-    const bend = (Math.random() - 0.5) * 16;
-    const value = Math.round(92 + Math.random() * 72);
+  let seed = 1337;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  for (let i = 0; i < 260; i++) {
+    const x = random() * size;
+    const y = random() * size;
+    const length = 10 + random() * 30;
+    const bend = (random() - 0.5) * 10;
+    const value = Math.round(92 + random() * 72);
     ctx.strokeStyle = 'rgba(' + value + ',' + value + ',' + value + ',0.55)';
-    ctx.lineWidth = 0.8 + Math.random() * 1.6;
+    ctx.lineWidth = 0.6 + random() * 1.2;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.quadraticCurveTo(x + bend, y + length * 0.55, x + bend * 0.35, y + length);
@@ -48,6 +54,44 @@ function makeHairBump() {
   const texture = new THREE.CanvasTexture(canvas);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
+  return texture;
+}
+
+function makeIrisTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const c = size / 2;
+
+  const iris = ctx.createRadialGradient(c, c, size * 0.05, c, c, size * 0.44);
+  iris.addColorStop(0, '#8a5a3a');
+  iris.addColorStop(0.55, '#4a2d1e');
+  iris.addColorStop(0.9, '#2a1810');
+  iris.addColorStop(1, 'rgba(42,24,16,0)');
+  ctx.fillStyle = iris;
+  ctx.beginPath();
+  ctx.arc(c, c, size * 0.44, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#0d0806';
+  ctx.beginPath();
+  ctx.arc(c, c, size * 0.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+  ctx.beginPath();
+  ctx.arc(size * 0.4, size * 0.38, size * 0.06, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.beginPath();
+  ctx.arc(size * 0.58, size * 0.6, size * 0.026, 0, Math.PI * 2);
+  ctx.fill();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
 
@@ -153,21 +197,14 @@ export function createAvatar() {
     envMapIntensity: 0.85
   });
 
-  const irisMaterial = new THREE.MeshStandardMaterial({
-    color: 0x4a2d1e,
-    roughness: 0.16,
-    metalness: 0,
-    envMapIntensity: 0.9
+  const irisTexture = makeIrisTexture();
+  const irisGeometry = new THREE.CircleGeometry(0.112, 32);
+  const irisMaterial = new THREE.MeshBasicMaterial({
+    map: irisTexture,
+    transparent: true,
+    depthWrite: false
   });
 
-  const pupilMaterial = new THREE.MeshStandardMaterial({
-    color: 0x100b08,
-    roughness: 0.12,
-    metalness: 0,
-    envMapIntensity: 0.7
-  });
-
-  const highlightMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const mouthMaterial = new THREE.MeshStandardMaterial({
     color: 0x96635a,
     roughness: 0.5,
@@ -227,25 +264,9 @@ export function createAvatar() {
     eye.add(irisPivot);
     irisPivots.push(irisPivot);
 
-    const iris = new THREE.Mesh(eyeSphere, irisMaterial);
-    iris.scale.set(0.108, 0.12, 0.03);
-    iris.position.z = 0.125;
+    const iris = new THREE.Mesh(irisGeometry, irisMaterial);
+    iris.position.z = 0.138;
     irisPivot.add(iris);
-
-    const pupil = new THREE.Mesh(eyeSphere, pupilMaterial);
-    pupil.scale.set(0.054, 0.062, 0.018);
-    pupil.position.z = 0.141;
-    irisPivot.add(pupil);
-
-    const shine = new THREE.Mesh(eyeSphere, highlightMaterial);
-    shine.scale.set(0.028, 0.031, 0.009);
-    shine.position.set(-0.037, 0.046, 0.15);
-    irisPivot.add(shine);
-
-    const glint = new THREE.Mesh(eyeSphere, highlightMaterial);
-    glint.scale.set(0.011, 0.012, 0.006);
-    glint.position.set(0.033, -0.036, 0.149);
-    irisPivot.add(glint);
   });
 
   /* Brows ----------------------------------------------------------------- */
