@@ -114,25 +114,19 @@ export function createAvatar() {
   yawGroup.add(head, bust);
 
   const sphere = new THREE.SphereGeometry(1, 64, 48);
+  const eyeSphere = new THREE.SphereGeometry(1, 32, 24);
 
-  const skin = new THREE.MeshPhysicalMaterial({
+  const skin = new THREE.MeshStandardMaterial({
     color: 0xefc49f,
-    roughness: 0.5,
+    roughness: 0.52,
     metalness: 0,
-    clearcoat: 0.28,
-    clearcoatRoughness: 0.5,
-    sheen: 0.55,
-    sheenColor: 0xffd9bd,
-    sheenRoughness: 0.62,
     envMapIntensity: 0.8
   });
 
-  const skinShade = new THREE.MeshPhysicalMaterial({
+  const skinShade = new THREE.MeshStandardMaterial({
     color: 0xe4b189,
     roughness: 0.56,
     metalness: 0,
-    clearcoat: 0.2,
-    clearcoatRoughness: 0.6,
     envMapIntensity: 0.75
   });
 
@@ -182,7 +176,7 @@ export function createAvatar() {
   });
 
   /* Head ------------------------------------------------------------------ */
-  const headGeometry = new THREE.SphereGeometry(1, 128, 96);
+  const headGeometry = new THREE.SphereGeometry(1, 96, 72);
   headGeometry.scale(HEAD_X, HEAD_Y, HEAD_Z);
   const headPosition = headGeometry.attributes.position;
   for (let i = 0; i < headPosition.count; i++) {
@@ -225,7 +219,7 @@ export function createAvatar() {
     head.add(eye);
     eyes.push(eye);
 
-    const white = new THREE.Mesh(sphere, eyeWhiteMaterial);
+    const white = new THREE.Mesh(eyeSphere, eyeWhiteMaterial);
     white.scale.set(0.21, 0.235, 0.135);
     eye.add(white);
 
@@ -233,22 +227,22 @@ export function createAvatar() {
     eye.add(irisPivot);
     irisPivots.push(irisPivot);
 
-    const iris = new THREE.Mesh(sphere, irisMaterial);
+    const iris = new THREE.Mesh(eyeSphere, irisMaterial);
     iris.scale.set(0.108, 0.12, 0.03);
     iris.position.z = 0.125;
     irisPivot.add(iris);
 
-    const pupil = new THREE.Mesh(sphere, pupilMaterial);
+    const pupil = new THREE.Mesh(eyeSphere, pupilMaterial);
     pupil.scale.set(0.054, 0.062, 0.018);
     pupil.position.z = 0.141;
     irisPivot.add(pupil);
 
-    const shine = new THREE.Mesh(sphere, highlightMaterial);
+    const shine = new THREE.Mesh(eyeSphere, highlightMaterial);
     shine.scale.set(0.028, 0.031, 0.009);
     shine.position.set(-0.037, 0.046, 0.15);
     irisPivot.add(shine);
 
-    const glint = new THREE.Mesh(sphere, highlightMaterial);
+    const glint = new THREE.Mesh(eyeSphere, highlightMaterial);
     glint.scale.set(0.011, 0.012, 0.006);
     glint.position.set(0.033, -0.036, 0.149);
     irisPivot.add(glint);
@@ -294,7 +288,7 @@ export function createAvatar() {
   head.add(mouth);
 
   /* Hair ------------------------------------------------------------------ */
-  const hair = new THREE.Mesh(buildHairGeometry(160, 48), hairMaterial);
+  const hair = new THREE.Mesh(buildHairGeometry(120, 36), hairMaterial);
   hair.scale.set(1.08, 1.23, 1.1);
   hair.position.y = 0.02;
   head.add(hair);

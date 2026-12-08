@@ -76,7 +76,7 @@ const POSES_DESKTOP = [
 
 // On phones only the head is shown, as a floating memoji above the hero copy.
 const POSES_MOBILE = [
-  { at: 0.00, x: 0.755, y: 0.180, s: 0.36 },
+  { at: 0.00, x: 0.755, y: 0.185, s: 0.34 },
   { at: 0.13, x: 0.900, y: 0.200, s: 0.34 },
   { at: 0.30, x: 1.300, y: 0.500, s: 0.30 },
   { at: 0.45, x: 1.360, y: 0.500, s: 0.30 },
@@ -139,7 +139,8 @@ export function createScene(canvas) {
     return null;
   }
 
-  const mobileBuild = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  const mobileQuery = window.matchMedia('(max-width: 900px), (pointer: coarse)');
+  const mobileBuild = mobileQuery.matches;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
   camera.position.set(0, 0, 6.2);
@@ -165,9 +166,25 @@ export function createScene(canvas) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const avatar = createAvatar();
-  avatar.setBustVisible(!mobileBuild);
-  root.add(avatar.group);
+  const avatarHolder = new THREE.Group();
+  root.add(avatarHolder);
+  let avatar = null;
+  let avatarAttachedAt = null;
+
+  function attachAvatar() {
+    if (avatar) return;
+    try {
+      avatar = createAvatar();
+    } catch (error) {
+      console.warn('Avatar failed:', error);
+      return;
+    }
+    avatar.setBustVisible(!isMobile);
+    avatar.group.scale.setScalar(0.001);
+    avatarHolder.add(avatar.group);
+  }
+
+  window.setTimeout(attachAvatar, 900);
 
   const key = new THREE.DirectionalLight(0xfff2df, 1.8);
   key.position.set(3.4, 4.2, 4.6);
@@ -205,13 +222,12 @@ export function createScene(canvas) {
   const particles = new THREE.Points(particleGeometry, particleMaterial);
   scene.add(particles);
 
-  const poseQuery = window.matchMedia('(max-width: 900px), (pointer: coarse)');
-  let isMobile = poseQuery.matches;
+  let isMobile = mobileBuild;
   let poses = isMobile ? POSES_MOBILE : POSES_DESKTOP;
-  poseQuery.addEventListener('change', () => {
-    isMobile = poseQuery.matches;
+  mobileQuery.addEventListener('change', () => {
+    isMobile = mobileQuery.matches;
     poses = isMobile ? POSES_MOBILE : POSES_DESKTOP;
-    avatar.setBustVisible(!isMobile);
+    avatar?.setBustVisible(!isMobile);
     resize();
   });
 
@@ -244,7 +260,7 @@ export function createScene(canvas) {
     const dt = Math.min(0.06, Math.max(0.001, delta || 0.016));
     const motion = reduced ? 0 : 1;
 
-    const pose = samplePose(poses, progress);
+    const pose = samplePose(poses, reduced ? 0 : progress);
     const widthFactor = isMobile ? 1 : window.innerWidth < 1400 ? 0.92 : 1;
     target.x = pose.x;
     target.y = pose.y;
@@ -263,7 +279,7 @@ export function createScene(canvas) {
 
     camera.position.x += pointerSmooth.x * 0.3 * motion;
     camera.position.y += pointerSmooth.y * 0.22 * motion;
-    camera.position.z = 6.2 - progress * 0.5;
+    camera.position.z = 6.2 - (reduced ? 0 : progress * 0.5);
     camera.lookAt(0, 0, 0);
 
     const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
@@ -278,18 +294,23 @@ export function createScene(canvas) {
     // on a slow scroll.
     const viewport = Math.max(1, window.innerHeight);
     const heroWeight = 1 - smoothstep(clamp((window.scrollY / viewport - 0.85) / 0.5, 0, 1));
-    spinOffset = clamp(spinOffset + velocity * 0.006 * motion * heroWeight, -Math.PI * 1.5, Math.PI * 1.5);
-    spinOffset *= Math.exp(-2.6 * dt);
-    const heroTurn = Math.sin(clamp(window.scrollY / viewport, 0, 1) * Math.PI) * 0.55 * motion;
+    spinOffset = clamp(spinOffset + velocity * 0.009 * motion * heroWeight, -Math.PI * 1.5, Math.PI * 1.5);
+    spinOffset *= Math.exp(-2.2 * dt);
+    const heroTurn = Math.sin(clamp(window.scrollY / viewport, 0, 1) * Math.PI) * 0.7 * motion;
     const pageYaw = Math.sin(progress * Math.PI * 2) * 0.08 * motion;
     const idleYaw = Math.sin(time * 0.5) * 0.045 * motion;
 
-    avatar.setOrientation(
-      spinOffset * heroWeight + heroTurn + pageYaw + idleYaw + pointerSmooth.x * 0.26 * motion,
-      pointerSmooth.y * 0.12 * motion + Math.sin(time * 0.37) * 0.02 * motion,
-      Math.sin(time * 0.31) * 0.025 * motion
-    );
-    avatar.update(time, reduced, pointer.x, pointer.y);
+    if (avatar) {
+      if (avatarAttachedAt === null) avatarAttachedAt = time;
+      const reveal = reduced ? 1 : Math.min(1, (time - avatarAttachedAt) / 0.8);
+      avatar.group.scale.setScalar(Math.max(0.001, smoothstep(reveal)));
+      avatar.setOrientation(
+        spinOffset * heroWeight + heroTurn + pageYaw + idleYaw + pointerSmooth.x * 0.34 * motion,
+        pointerSmooth.y * 0.16 * motion + Math.sin(time * 0.37) * 0.02 * motion,
+        Math.sin(time * 0.31) * 0.04 * motion
+      );
+      avatar.update(time, reduced, pointer.x, pointer.y);
+    }
 
     particles.rotation.y = progress * 0.55 + time * 0.006 * motion;
     particles.rotation.x = progress * 0.12;

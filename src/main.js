@@ -45,9 +45,10 @@ requestAnimationFrame(() => window.setTimeout(revealPage, 420));
 const canvas = document.getElementById('gl');
 let scene = null;
 
-// Build the 3D only after the web fonts have loaded and the hero copy has
-// had time to finish its entrance, so Three.js and createScene() cannot
-// delay the largest contentful paint. A hard timeout covers old browsers.
+// Build the 3D after the hero copy has painted. Importing Three.js and
+// createScene() are main-thread work; starting them at page load pushed the
+// hero reveal (and the LCP) out to three seconds on a cold load. The avatar
+// itself is created once the scene is on screen.
 function startScene() {
   import('./scene.js')
     .then(({ createScene }) => {
@@ -64,25 +65,7 @@ function startScene() {
     });
 }
 
-let sceneQueued = false;
-function queueScene() {
-  if (sceneQueued) return;
-  sceneQueued = true;
-  window.setTimeout(startScene, 220);
-}
-
-const SCENE_DELAY = 2600;
-function startWhenReady() {
-  const wait = Math.max(600, SCENE_DELAY - performance.now());
-  window.setTimeout(queueScene, wait);
-}
-
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(startWhenReady).catch(startWhenReady);
-} else {
-  window.setTimeout(queueScene, SCENE_DELAY);
-}
-window.setTimeout(queueScene, 4000);
+window.setTimeout(startScene, 1200);
 
 /* --------------------------------------------------------------------------
    Statement words
